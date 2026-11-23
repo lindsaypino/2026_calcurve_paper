@@ -33,6 +33,7 @@ All LOD/LOQ/ULOQ come from `calculate-loq.py` (`tools/matrix-matched_calcurves`,
 | Supp before/after | `figures/supp_before_after.py` | `legacy_mnp2/` + `supp_mnp0/` | no |
 | Supp tiers | `figures/supp_tiers.py` | `supp_mnp0/` | no |
 | Supp SIS examples | `figures/supp_sis_examples.py` | `output/sis_run/sis_melted.csv` + `fom_mnp0_msp2.csv`; refits peptides | no |
+| Supp SIS FOM distribution | `figures/supp_sis_fom_distribution.py` | `output/sis_run/fom_mnp0_msp2.csv` + `sis_melted.csv` (lowest spike level per peptide) | no |
 | Supp bootstrap calibration | `figures/supp_bootstrap_calibration.py` | simulation only (ground truth known) | no |
 | Supp curve spacing | `figures/supp_curve_spacing.py` | simulation + submodule `data/one_protein.csv` | no |
 | Supp LOQ readout | `figures/supp_loq_readout.py` | simulation only (ground truth known) | no |
