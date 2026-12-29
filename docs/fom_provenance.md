@@ -54,6 +54,11 @@ Reshape into a DIA-NN-style report plus an A–N map first:
 `python -m src.prep_curves_pep <CURVES_pep.tsv> report.tsv map.csv`, then run the tool
 on `report.tsv map.csv`.
 
+**Fig 2B inputs are incomplete (found 2026-12-28).** `src.prep_curves_pep` drops empty
+values, so `main/bruker_ultra.csv` was fit on levels A–J and `main/bruker_ultraII.csv` on
+A–K, with no 0% point. Both are being replaced; see
+[`lod_missingness_note.md`](lod_missingness_note.md). No other CSV here uses that script.
+
 **‡** Not in `data/maps/`; the map lives beside the data on Drive. Note that
 `supp_mnp0/bruker_ultra.csv` and `legacy_mnp2/bruker_ultra.csv` are the **`asms/ultra`
 DIA-NN dataset**, while `main/bruker_ultra.csv` is the **Timbaux hardware `CURVES_pep`
@@ -212,6 +217,6 @@ evaluation was reverted. See
 The LOQ readout is **settled and merged** (matrix-matched_calcurves#21): the LOQ crossing is
 interpolated on a grid matched to the dilution design, with an explicit no-crossing outcome,
 replacing the grid-snap on a uniform grid. Merged as tool `6a017bb`; the submodule is pinned
-to it (`ffff0e8`, 2026-09-22). The figures of merit are being regenerated against this pin.
+to it (`ffff0e8`, 2026-09-22), and every non-legacy CSV was regenerated with it (2026-09-23).
 LOD and ULOQ are unchanged; the LOQ shift is small (median -1.7% on exploris_dia, -0.8% on
 ultraII; see [`loq_readout_change_impact.md`](loq_readout_change_impact.md)).

@@ -101,6 +101,28 @@ Two fixes, both input-aware:
    (the `bin/calculate-loq.py:141` TODO). Not applied. Would keep the densification where it
    helps (genuine low-end dropout) without fabricating a plateau from nothing.
 
+## A separate problem: levels dropped before the fit (2026-12-28)
+
+The zero-fill works only for runs that are in the input. `src/prep_curves_pep.py`, which
+builds the two Fig 2B inputs, drops empty values first. At the lowest levels no human
+precursor passed DIA-NN's filter in the merged table, so those runs disappear and the tool
+treats them as never measured:
+
+| set | levels in the fit | levels missing |
+|---|---|---|
+| Ultra (Timbaux) | A–J (10) | K, L, M, N |
+| Ultra II (Desnaux) | A–K (11) | L, M, N |
+
+Neither curve has a 0% point, and the two instruments are not fit on the same levels. All
+14 levels were acquired; the loss is in the processing. The Fig 2B counts in this note come
+from these inputs and are provisional.
+
+Both instruments are being refit on the unfiltered `diann_report.tsv` from searches of all
+14 levels together against human + yeast. That input covers every level, so the zero-fill
+applies at every level, including the blank. The points above about filled zeros still
+apply to it: the gate removes peptides seen at one or two levels, but peptides that pass
+can still have a noise estimate made of filled zeros.
+
 ## Reproducing
 
 Against the committed FOM and the raw inputs in `config.yaml`. The `area == 0` share per

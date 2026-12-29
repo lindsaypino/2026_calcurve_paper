@@ -16,8 +16,9 @@ companion to [`fit_weighting_note.md`](fit_weighting_note.md).
 14 log-spaced levels × 3 replicates), against tool commit `54c3f36`. 26 peptides
 have a finite LOD and are analysed; the other one has no LOD, so no CV grid.
 
-**No code was changed.** These are evaluations run from patched copies. The tool
-still uses case resampling on a uniform grid.
+**No code was changed for this study.** These are evaluations run from patched copies. At
+the time the tool used case resampling on a uniform grid; it still uses case resampling,
+and the grid has since changed (see the top of this note).
 
 ## The finding
 
