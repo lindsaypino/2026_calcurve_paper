@@ -4,7 +4,7 @@ Internal notes from investigating the figures-of-merit machinery — findings th
 aren't a paper panel but that we may want to revisit, either across the other
 figures or in the pinned tool source. Line numbers are indicative and tie to the
 commit noted in each section (`ffb1087` above the subsetting note, `61414c6` below); the
-function names are the stable reference. The submodule is now pinned at `d80f50e`, so
+function names are the stable reference. The submodule is now pinned at `44e1765`, so
 exact line numbers may have drifted — search by function name, not line.
 
 ## Settled: the 240610 SIS dataset has no ULOQ in it
@@ -77,7 +77,7 @@ accepted set the tool actually produced.
       IL15 9, so `n_sat` has real headroom (2–7) rather than the single viable value a
       5-point curve allows — but it is *untested*, and an example peptide resting on a
       2-point plateau would be a weak choice to feature.
-      **Blocked on** populating `data/figuresofmerit/` (gitignored), or on raw data.
+      Needs a machine that has `data/figuresofmerit/` (gitignored) and the raw inputs.
 - [ ] **The manifest's claim that "ULOQ counts are `min_noise_points`-independent" is
       right but incomplete** — they are emphatically *not*
       `min_saturation_points`-independent, and that sensitivity has never been swept for
@@ -86,19 +86,18 @@ accepted set the tool actually produced.
 - [ ] Decide whether the SIS work earns a supplement. The defensible framings are "the
       Ultra's linear range extends past the top of a 5-point SIS curve" and/or a clean
       demonstration of the mnp=0 rescue (6/26 → 19/26 finite LODs).
-- [ ] **Track down `250528_Ultra2023_HumanYeast_100ng_Calcurves`.** Named 2026-08-20 as a
+- [ ] **Decide whether to use `250528_Ultra2023_HumanYeast_100ng_Calcurves` for the ULOQ.**
+      Located 2026-12-23: it is a search of the 2023 Ultra human/yeast curve (100 ng, 50 ms
+      accumulation, 14 levels x 3 replicates), and all 42 raw runs exist. It is
+      matrix-matched, not an SIS curve. Not yet run for this purpose. The original search
+      notes follow. Named 2026-08-20 as a
       possible replacement ULOQ dataset, but not found on this machine: not under
       `2023_bruker_ultra/data/` (29 folders, no `250528_*`), not anywhere in
       `G:/My Drive/Lindsay Pino/` to depth 6 for `*250528*` (only two unrelated
       `code-benchmark_*_20250528.ipynb` notebooks), not in `G:/My Drive/` to depth 4 for
       `*Ultra2023*`, not in `2025_calcurves_asms/data/`, not in `Downloads/`, and not
-      mentioned in this repo. Nearest Drive names are `250515_CalCurve_HumanYeast_Timbaux`
-      and `250526_CalCurve_HumanYeast_Desnaux_{60,100}SPD`. Two things to settle: where it
-      lives (instrument PC, Bruker share, S3, PRIDE, or a Drive folder outside
-      `Lindsay Pino/`), and whether it is meant to replace the SIS curve. The name reads as
-      a matrix-matched human/yeast curve at 100 ng — the same design as the Timbaux/Desnaux
-      curves in Fig 2, not an SIS peptide-response curve. That would be the better ULOQ
-      candidate, because a matrix-matched curve can carry its top points into saturation,
+      mentioned in this repo. It has the same design as the Timbaux/Desnaux curves in Fig 2.
+      That would be the better ULOQ candidate, because a matrix-matched curve can carry its top points into saturation,
       which is what the 240610 SIS curve lacked.
 
 ## Open — worth a second look in the tool source (submodule)
@@ -117,17 +116,20 @@ accepted set the tool actually produced.
       value satisfying both it and the msp=2 minimum. Worth deciding whether the
       minority rule should scale differently for short curves, and worth stating the
       ≥5-point gate in Methods — it silently makes a ULOQ impossible for ≤4-point
-      curves, and isn't in the README settings table.
-- [ ] **Document which CV the LOQ thresholds.** Lines 723–730 plot and threshold the CV
+      curves, and isn't in the README settings table. (Methods states it as of 2026-12-29;
+      the scaling question is still open.)
+- [x] **Document which CV the LOQ thresholds.** Done: Methods says it is the CV of the
+      bootstrap predictions, and that the ULOQ has no CV threshold. Lines 723–730 plot and threshold the CV
       of bootstrap-resampled *means*, not the raw replicate CV — with n=3 that is a ~1.7×
       difference and it directly sets the LOQ. Legitimate choice, but Methods should say
       which. Related asymmetry worth a sentence: LOQ is CV-gated, ULOQ is purely
       geometric with no CV check at all.
-- [ ] **Cosmetic: ULOQ is drawn but never labeled.** `build_plots` draws the ULOQ
+- [x] **Cosmetic: ULOQ is drawn but never labeled.** Fixed in the tool
+      (matrix-matched_calcurves#28), but not in the version pinned here (`44e1765`), so plots
+      made with the pin still lack the label. `build_plots` draws the ULOQ
       vertical in the top panel (line 700) but builds the legend from the *bottom*
       subplot (line 759), which re-draws only LOD and LOQ (lines 734–740). So generated
-      PNGs show an unlabeled orange line and no ULOQ legend entry — worth fixing before
-      any of these plots go into a supplement.
+      PNGs show an unlabeled orange line and no ULOQ legend entry.
 
 ## Artifacts
 

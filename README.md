@@ -6,15 +6,16 @@ submodule ([`matrix-matched_calcurves`](https://github.com/lindsaypino/matrix-ma
 
 **Tool version.** The submodule is pinned at **`44e1765`** ("min-detections-gate":
 the `--min_detections` gate that stops fabricated LOD/LOQ on sparse DIA-NN inputs).
-All ten non-legacy figures of merit in `data/figuresofmerit/` have been regenerated
-against the current pin; [`docs/fom_provenance.md`](docs/fom_provenance.md) records,
+The eight DIA-NN figures of merit in `data/figuresofmerit/` were regenerated against this
+pin. The two EncyclopeDIA sets were made with `6a017bb`; the gate does not affect them,
+because their input has a value at every run. [`docs/fom_provenance.md`](docs/fom_provenance.md) records,
 per CSV, the exact input, concentration map, `min_noise_points`, and producing commit.
 `legacy_mnp2/` stays frozen at the original pre-fix tool by design (before/after
 supplement).
 
-> **What's left to do:** see [`docs/TODO.md`](docs/TODO.md). All figure scripts run
-> (`python run_all.py --with-raw`); remaining work is mostly manuscript text + the
-> outstanding Bruker ULOQ dataset.
+> **What's left to do:** see [`docs/TODO.md`](docs/TODO.md). The main open item is Fig 2B:
+> its current inputs are missing the lowest dilution levels, and both instruments are being
+> rerun, so its counts will change.
 
 ## Layout
 
@@ -37,8 +38,11 @@ data/
   maps/                  filename -> concentration maps (tracked; recipe inputs)
   raw/                   (gitignored) large MS data — see config.yaml
 tools/matrix-matched_calcurves/   the LOD/LOQ tool (submodule, pinned)
-output/                  generated PNGs (gitignored)
-docs/figure_manifest.md  panel -> script -> data -> settings
+output/                  generated figures (gitignored), plus small tracked run inputs:
+  sis_run/               SIS peptide-response curve: inputs, maps, figures of merit
+  fig2b_human_yeast/     scripts and map for Fig 2B on the human + yeast searches
+docs/                    figure_manifest.md (panel -> script -> data -> settings),
+                         TODO.md, fom_provenance.md, diagnostics.md, method notes
 ```
 
 ## Setup
@@ -95,7 +99,10 @@ Per dataset (paths relative to the Google Drive roots in `config.yaml`; `A` =
 Maps are in `data/maps/`. **†** The two Bruker hardware datasets are hand-merged
 per-point `CURVES_pep` files; reshape into a DIA-NN report + A–N map first:
 `python -m src.prep_curves_pep <CURVES_pep.tsv> report.tsv map.csv`, then run the tool
-on `report.tsv map.csv`.
+on `report.tsv map.csv`. **Known problem:** this step drops empty values, so dilution
+levels with no reported human precursor never reach the tool. See
+[`docs/lod_missingness_note.md`](docs/lod_missingness_note.md); do not use it for new
+datasets.
 
 - **Ultra vs Ultra II** are method-matched (60 SPD, 100 ng, 250310); the instrument
   identity is only the nickname — **Timbaux = Ultra**, **Desnaux = Ultra II**.
