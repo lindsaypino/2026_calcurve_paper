@@ -63,8 +63,9 @@ values, so `main/bruker_ultra.csv` was fit on levels A–J and `main/bruker_ultr
 A–K, with no 0% point. The `_hy` files replace them in Fig 2B; see
 [`lod_missingness_note.md`](lod_missingness_note.md).
 
-**§** From one DIA-NN search of all 42 runs (14 levels x 3 replicates) against the human + yeast
-+ contaminant FASTA. Every row of the report goes to the tool, yeast included, with `--min_detections 3`
+**§** From one DIA-NN 1.8.1 search with all 42 runs (14 levels x 3 replicates) against the human +
+yeast + contaminant FASTA, run with nf-core/quantms 1.3.0dev for Ultra and Ultra II (2B) and 1.2.0
+for the two SCP sets (2A). The Ultra search also held 12 blanks, which are not in the map. Every row of the report goes to the tool, yeast included, with `--min_detections 3`
 and the default settings (20% CV, 100 bootstraps, 2 noise points, 2 saturation points).
 `output/fig2b_human_yeast/copy_report_columns.py` copies only the columns the tool reads, to
 save memory, and `split_species.py` keeps the human precursors after the fit. All human

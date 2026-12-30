@@ -141,6 +141,17 @@ the search: from one human-only search per level, read from the filtered `pr_mat
 human + yeast search of all levels, read from `diann_report.tsv`. The size of each effect was
 not measured separately.
 
+**The gate now removes about 2% of the finite LODs, not about 40%.** The precursors marked
+`below_min_detections` were refit with `--min_detections 0` and all other settings the same:
+
+| set | marked | finite LOD, no gate | gated | removed | finite LOQ, no gate | gated | removed |
+|---|---|---|---|---|---|---|---|
+| Ultra, rerun | 996 of 54,752 | 44,936 | 43,998 | 2.1% | 36,838 | 36,434 | 1.1% |
+| Ultra II, rerun | 1,293 of 73,167 | 58,598 | 57,382 | 2.1% | 49,877 | 49,153 | 1.5% |
+
+The search and the levels both changed, and the reason for the drop was not tested. The 41% and
+38% above apply only to the earlier inputs.
+
 The points above about filled zeros still apply: the gate removes peptides seen at one or two
 levels, but peptides that pass can still have a noise estimate made of filled zeros. The 0%
 level also still lists some human precursors; the cause was not checked.
