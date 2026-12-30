@@ -10,19 +10,28 @@ All LOD/LOQ/ULOQ come from `calculate-loq.py` (`tools/matrix-matched_calcurves`,
 |---|---|---|---|---|
 | Exploris DIA | Thermo Exploris 480, 15-pt | EncyclopeDIA `.elib.peptides.txt` | 2 (default) | `main/exploris_dia.csv` |
 | IL15/IL2 PRM | targeted PRM, 9-pt, single inj. | EncyclopeDIA `.elib.peptides.txt` | **0** (single injection) | `main/il15_prm.csv` |
+| SCP 11 min | timsTOF SCP, 11 min, 75 ms | DIA-NN `diann_report`, human + yeast, unfiltered | 2 | `main/bruker_scp_11min_hy.csv` |
+| SCP 22 min | timsTOF SCP, 22 min, 75 ms | DIA-NN `diann_report`, human + yeast, unfiltered | 2 | `main/bruker_scp_22min_hy.csv` |
 | Bruker 60SPD | Ultra II, 60 SPD | DIA-NN `diann_report` (quantms) | 2 | `main/bruker_60spd.csv` |
-| Bruker 100SPD | Ultra II, 100 SPD | DIA-NN `diann_report` (quantms) | 2 | `main/bruker_100spd.csv` |
+| Bruker 100SPD (no figure now) | Ultra II, 100 SPD | DIA-NN `diann_report` (quantms) | 2 | `main/bruker_100spd.csv` |
 | Bruker 60SPD_pr | Ultra II, 60 SPD | DIA-NN `pr_matrix` (normalized) | 2 | `main/bruker_60spd_pr.csv` |
-| Bruker Ultra | timsTOF Ultra (Timbaux), 60 SPD | separate-search `CURVES_pep` | 2 | `main/bruker_ultra.csv` |
-| Bruker Ultra II | timsTOF Ultra II (Desnaux), 60 SPD | separate-search `CURVES_pep` | 2 | `main/bruker_ultraII.csv` |
+| Bruker Ultra | timsTOF Ultra (Timbaux), 60 SPD | DIA-NN `diann_report`, human + yeast, unfiltered | 2 | `main/bruker_ultra_hy.csv` |
+| Bruker Ultra II | timsTOF Ultra II (Desnaux), 60 SPD | DIA-NN `diann_report`, human + yeast, unfiltered | 2 | `main/bruker_ultraII_hy.csv` |
+| Bruker Ultra II, old search (S7 only) | same runs | per-level human-only `CURVES_pep`, levels A–K | 2 | `main/bruker_ultraII.csv` |
 | SIS peptide response | timsTOF Ultra, 17 min, 5-pt 3-fold | Skyline `Peptide Total Area Fragment` | **0** (never reaches noise) | `output/sis_run/fom_mnp0_msp2.csv` (heavy-only); no ULOQ — see [`diagnostics.md`](diagnostics.md) + the good/bad/ugly supplement |
 
 `supp_mnp0/` = same DIA-NN datasets re-run at `min_noise_points=0`; `legacy_mnp2/`
 = the original pre-fix outputs (default mnp=2) for the before/after supplement.
 
-**Fig 2B is being rerun.** The two `CURVES_pep` inputs are missing their lowest dilution
-levels (Ultra K–N, Ultra II L–N); see [`lod_missingness_note.md`](lod_missingness_note.md).
-The replacement uses the human + yeast searches and the unfiltered `diann_report.tsv`.
+**Fig 2 plots `fig2/`, not `main/`.** `src/drop_shared_sequences.py` takes the six `main/` sets and
+removes human precursors whose sequence also occurs in a yeast protein (I = L), and contaminants.
+
+**Fig 2A has new data since 2026-12-29.** It was Ultra II at 60 vs 100 SPD, which also differed in
+accumulation time (75 vs 50 ms). It is now the timsTOF SCP at 11 vs 22 min.
+
+**Fig 2B was rerun on 2026-12-29.** The earlier `CURVES_pep` inputs were missing their lowest
+dilution levels; see [`lod_missingness_note.md`](lod_missingness_note.md). `CURVES_pep` is now
+used only by the linear ULOQ examples (S7).
 
 ## Panels
 
@@ -32,9 +41,9 @@ Supplement numbers follow the legends in the manuscript draft (2026-12-29).
 |---|---|---|---|
 | Fig 1B examples | `figures/fig01b_examples.py` | Exploris + IL15 `.elib`; refits peptides | yes |
 | Fig 1B distributions | `figures/fig01b_distributions.py` | `main/exploris_dia.csv` | no |
-| Fig 2A gradient | `figures/fig02_triptychs.py` | `main/bruker_{60,100}spd.csv` | no |
-| Fig 2B hardware | `figures/fig02_triptychs.py` | `main/bruker_ultra{,II}.csv` | no |
-| Fig 2C software | `figures/fig02_triptychs.py` | `main/bruker_60spd{,_pr}.csv` | no |
+| Fig 2A gradient | `figures/fig02_triptychs.py` | `fig2/bruker_scp_{11,22}min_hy.csv` | no |
+| Fig 2B hardware | `figures/fig02_triptychs.py` | `fig2/bruker_ultra{,II}_hy.csv` | no |
+| Fig 2C software | `figures/fig02_triptychs.py` | `fig2/bruker_60spd{,_pr}.csv` | no |
 | Supp S1 before/after | `figures/supp_before_after.py` | `legacy_mnp2/` + `supp_mnp0/` | no |
 | Supp S2 tiers | `figures/supp_tiers.py` | `supp_mnp0/` | no |
 | Supp S3 RT/mz/abund (formerly Fig 3) | `figures/supp_rt_mz_abundance.py` | `legacy_mnp2/bruker_ultra.csv` + ultra `diann_report` | yes |
@@ -49,13 +58,13 @@ Supplement numbers follow the legends in the manuscript draft (2026-12-29).
 - **Ultra vs Ultra II (2B)** are method-matched (60 SPD, 100 ng, 75 ms, 250310),
   distinguished only by instrument nickname: **Timbaux = Ultra**, **Desnaux = Ultra II**.
   Both filenames say "Ultra" (product family).
-- **2A is not gradient-only.** The 60 SPD runs used 75 ms accumulation and the 100 SPD runs
-  50 ms, so the panel compares two methods, not two gradient lengths.
-- **2B searches.** The current inputs come from one human-only search per dilution level;
-  2A and 2C come from human + yeast searches of all levels together.
-- **2A/2C** use the asms quantms pipeline; **2B** uses the 250320 separate-search
-  pipeline — different experiments, so absolute counts are NOT comparable across
-  panels; within-panel comparisons are.
+- **2A compares gradient length.** Both series used the same instrument, method, isolation windows
+  and 75 ms accumulation. This was read from one run of each series.
+- **Searches.** 2A, 2B and 2C all use human + yeast searches of all 14 levels together.
+- **2B Ultra II and the 2C report are the same data**, from the same `diann_report.tsv`. Their
+  human LOD, LOQ and ULOQ are identical for all 73,167 plotted precursors. 2C removes yeast
+  before the fit and 2B after it.
+- **The 2C `pr_matrix` side has only 10 finite ULOQs**, so its ULOQ curve and box say little.
 - ULOQ counts are `min_noise_points`-independent (ULOQ derives from the trilinear
   fit, not the noise-point logic). They are **not** `min_saturation_points`-independent,
   and that sensitivity has not been swept for these datasets — see

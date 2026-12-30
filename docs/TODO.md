@@ -5,18 +5,17 @@ FOM-only panels reproduce pixel-identically, the three raw-data figures reproduc
 the same content (see `run_all.py --with-raw`).
 
 ## Data / analysis
-- [ ] **Rerun Fig 2B on complete curves (in progress).** The current inputs are missing
-      their lowest levels: `src/prep_curves_pep.py` drops empty values before the fit, so
-      Ultra is fit on 10 of 14 levels (A–J) and Ultra II on 11 (A–K), with no 0% point in
-      either. Both instruments are being refit on the unfiltered `diann_report.tsv` from the
-      human + yeast searches, which searched all 14 levels together. When it finishes: check
-      `n_curvepoints`, separate human from yeast in the results, then update the figure, the
-      counts below, [`fom_provenance.md`](fom_provenance.md),
-      [`figure_manifest.md`](figure_manifest.md) and
-      [`lod_missingness_note.md`](lod_missingness_note.md). Fig 2A and 2C do not use this
-      script and are not affected.
-- [ ] **Fix or retire `src/prep_curves_pep.py`** once Fig 2B no longer needs it.
-      `fig_uloq_examples_linear.py` also reads a `CURVES_pep` file.
+- [x] **Rerun Fig 2B on complete curves.** Done 2026-12-29. Both instruments were refit on the
+      unfiltered `diann_report.tsv` from the human + yeast searches, and every human precursor
+      now has all 14 levels. Counts and what changed are in
+      [`lod_missingness_note.md`](lod_missingness_note.md).
+- [x] **New data for Fig 2A.** Done 2026-12-29: timsTOF SCP at 11 vs 22 min, both at 75 ms, in
+      place of Ultra II at 60 vs 100 SPD, which also differed in accumulation time.
+- [x] **Remove peptides that human and yeast share from Fig 2.** Done 2026-12-29 for all six sets
+      with `src/drop_shared_sequences.py`; counts in [`fom_provenance.md`](fom_provenance.md).
+- [ ] **Fix or retire `src/prep_curves_pep.py`.** Fig 2B no longer uses it, but
+      `fig_uloq_examples_linear.py` (S7) does, so the Ultra II examples there are still fit
+      without the lowest levels.
 - [ ] **Decide whether the EncyclopeDIA sets keep TIC normalization.** It changes the ULOQ:
       without it, about 30% fewer Exploris peptides have one. The ULOQ counts in the
       Results draft are blank until this is decided.
@@ -70,19 +69,18 @@ the same content (see `run_all.py --with-raw`).
       the trilinear fit requires **≥5 distinct curve points**; the LOQ thresholds the CV
       of bootstrap-resampled *means* rather than raw replicate CV (~1.7x apart at n=3);
       and LOQ is CV-gated while ULOQ is purely geometric.
-- [ ] **Results / Fig 2B: replace the counts after the rerun.** The draft now has the gated
-      counts below. They come from the incomplete curves described at the top of this page,
-      so treat them as provisional. The Methods sentence on Fig 2B (per-level, human-only
-      searches) and the figure legend also need to change with the new inputs. The current
-      figure is the gated rerun of Timbaux (Ultra) vs Desnaux (Ultra II) — `data/figuresofmerit/main/
-      bruker_ultra.csv` and `bruker_ultraII.csv`, `--min_detections 3`. Final gated
-      counts (2026-09-29): quantifiable (finite LOQ) **+37%**, Ultra n=27,562 /
-      Ultra II n=37,810; detection (finite LOD) **+39%**, Ultra n=28,781 / Ultra II
-      n=40,057. Pre-gate the same
-      comparison reads finite LOD 48,754 / 65,021 (+33%); the gate strips ~40% of
-      fabricated detections from each instrument, so the Ultra-II advantage holds (it
-      widens slightly) while the absolute counts drop — see
-      [`lod_missingness_note.md`](lod_missingness_note.md).
+- [ ] **Results / Fig 2: replace the figure, legend and counts in the draft.** New counts, from
+      `data/figuresofmerit/fig2/`:
+      - 2A, SCP 11 / 22 min: finite LOD 21,291 / 21,978 (**+3%**); LOQ 16,997 / 18,599
+        (**+9%**); ULOQ 382 / 163.
+      - 2B, Ultra / Ultra II: finite LOD 43,998 / 57,382 (**+30%**); LOQ 36,434 / 49,153
+        (**+35%**); ULOQ 10,287 / 16,401.
+      - 2C, report / `pr_matrix`: finite LOD 57,382 / 65,238; LOQ 49,153 / 46,221; ULOQ
+        16,401 / 10.
+
+      Methods also needs to change: the 2A dataset and its 75 ms accumulation, the 2B searches
+      (now one human + yeast search of all levels), and the shared-peptide filter. The text
+      should say that 2B Ultra II and the 2C report are the same data.
 - [ ] Confirm the instrument nickname mapping for Fig 2B: **Timbaux = Ultra**,
       **Desnaux = Ultra II** (both filenames say "Ultra" = product family).
 - [x] **Methods/limitations: search-engine missingness sets the LOD.** The zero-fill and
@@ -93,17 +91,19 @@ the same content (see `run_all.py --with-raw`).
       this. Inflates the Bruker detection counts. Write-up + numbers in
       [`lod_missingness_note.md`](lod_missingness_note.md).
 - [x] **Fig 2A: accumulation time.** The 60 SPD runs used 75 ms and the 100 SPD runs 50 ms,
-      so 2A does not isolate gradient length. Stated in Methods and Results.
+      so 2A does not isolate gradient length. Stated in Methods and Results. Superseded
+      2026-12-29: the new 2A uses 75 ms for both gradients, so that text must go.
 - [ ] Fill the remaining `[n]` counts in Results: Exploris and PRM ULOQ, PRM LOQ, and the
       LODs recovered at `min_noise_points=0`.
 
 ## Figures
-- [ ] **Fig 2: render and check the fourth box-and-whisker panel (raised 2026-08-31).**
+- [x] **Fig 2: render and check the fourth box-and-whisker panel (raised 2026-08-31).** Checked
+      2026-12-29 on the new Figure 2, which is now one single-column image
+      (`output/FIG2_triptychs.png`, 3.25 in wide) with the box plots under each density.
       The edit to `figures/fig02_triptychs.py` is committed (`92583dc`, on `master`):
       each triptych now has four axes, the three FOM densities plus a panel repeating
       them as box-and-whisker pairs (1.5x IQR whiskers, fliers hidden because n is in
-      the thousands). The draft legend already describes the box plots. No check of the
-      rendered panel is recorded here. Do it with the new Fig 2B.
+      the thousands). The draft legend already describes the box plots.
 - [ ] Coauthor review of example-peptide selection and panel labels.
 - [x] Order of the supplements: S1–S8 have legends in the draft; the numbers are in
       [`figure_manifest.md`](figure_manifest.md). S8 (SIS examples) waits on the SIS decision

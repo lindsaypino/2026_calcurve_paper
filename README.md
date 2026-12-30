@@ -13,9 +13,8 @@ per CSV, the exact input, concentration map, `min_noise_points`, and producing c
 `legacy_mnp2/` stays frozen at the original pre-fix tool by design (before/after
 supplement).
 
-> **What's left to do:** see [`docs/TODO.md`](docs/TODO.md). The main open item is Fig 2B:
-> its current inputs are missing the lowest dilution levels, and both instruments are being
-> rerun, so its counts will change.
+> **What's left to do:** see [`docs/TODO.md`](docs/TODO.md). Fig 2A and 2B have
+> new data (2026-12-29); the manuscript still has the earlier figure and counts.
 
 ## Layout
 
@@ -27,12 +26,14 @@ src/                     shared code
   style.py               vizta 'talk' theme + talusbio palette (the ONE style source)
   fom_io.py              load figures-of-merit CSVs + config
   prep_curves_pep.py     reshape the Bruker separate-search CURVES_pep files
+  drop_shared_sequences.py   human-only figures of merit for Fig 2 (main/ -> fig2/)
 figures/                 one script per panel (import src)
 data/
   figuresofmerit/        LOD/LOQ/ULOQ outputs — GITIGNORED (manuscript supplemental
                          tables); reproduce locally (see "Regenerating the
                          figures-of-merit" below)
     main/                mnp=2 (Exploris mnp=2, IL15 mnp=0) — the paper's main panels
+    fig2/                main/ sets without peptides that human and yeast share (Fig 2)
     supp_mnp0/           DIA-NN datasets re-run at min_noise_points=0 (supplement)
     legacy_mnp2/         original pre-fix outputs (before/after; NOT reproducible here)
   maps/                  filename -> concentration maps (tracked; recipe inputs)
@@ -40,7 +41,7 @@ data/
 tools/matrix-matched_calcurves/   the LOD/LOQ tool (submodule, pinned)
 output/                  generated figures (gitignored), plus small tracked run inputs:
   sis_run/               SIS peptide-response curve: inputs, maps, figures of merit
-  fig2b_human_yeast/     scripts and map for Fig 2B on the human + yeast searches
+  fig2b_human_yeast/     scripts for the Fig 2A and 2B reports (human + yeast searches), 2B map
 docs/                    figure_manifest.md (panel -> script -> data -> settings),
                          TODO.md, fom_provenance.md, diagnostics.md, method notes
 ```
@@ -60,6 +61,7 @@ Figures read `data/figuresofmerit/` (gitignored). First populate it — drop in 
 manuscript supplemental FOM tables, or regenerate from raw data (see below):
 
 ```bash
+python -m src.drop_shared_sequences   # once: makes fig2/ from main/ (needs the search FASTA)
 python run_all.py             # panels that read only FOM CSVs
 python run_all.py --with-raw  # also the example-curve / RT-m/z-abundance figures (need raw MS data)
 ```
@@ -89,21 +91,28 @@ Per dataset (paths relative to the Google Drive roots in `config.yaml`; `A` =
 |---|---|---|---|
 | `main/exploris_dia.csv`   | `A/Exhausted_CD8_DimethylBackground_DIA_Exploris480` | `calcurve2_KBB.elib.peptides.txt` | 2 |
 | `main/il15_prm.csv`       | `A/IL15_IL2_stimulated_CD8_Curves` | `50perCycle_Quant.elib.peptides.txt` | **0** (single injection) |
-| `main/bruker_60spd.csv`   | `B/asms/60SPD`    | `diann_report_noYEAST.tsv` | 2 |
-| `main/bruker_100spd.csv`  | `B/asms/100SPD`   | `diann_report_noYEAST.tsv` | 2 |
-| `main/bruker_60spd_pr.csv`| `B/asms/60SPD_pr` | `diann_report.pr_matrix_noYEAST.tsv` | 2 |
-| `main/bruker_ultra.csv`   | `B/250320_Timbaux_Ultra_HumanYeast_22min`   | `Timbaux_60SPD_DDM_CURVES_pep.tsv` † | 2 |
-| `main/bruker_ultraII.csv` | `B/250320_Desnaux_UltraII_HumanYeast_22min` | `UltraII_60spd_100ng_CURVES_pep.tsv` † | 2 |
+| `main/bruker_scp_11min_hy.csv` (Fig 2A) | 11 min timsTOF SCP search output | `diann_report.tsv` § | 2 |
+| `main/bruker_scp_22min_hy.csv` (Fig 2A) | 22 min timsTOF SCP search output | `diann_report.tsv` § | 2 |
+| `main/bruker_60spd.csv` (Fig 2C) | `B/asms/60SPD`    | `diann_report_noYEAST.tsv` | 2 |
+| `main/bruker_100spd.csv` (no figure now) | `B/asms/100SPD`   | `diann_report_noYEAST.tsv` | 2 |
+| `main/bruker_60spd_pr.csv` (Fig 2C) | `B/asms/60SPD_pr` | `diann_report.pr_matrix_noYEAST.tsv` | 2 |
+| `main/bruker_ultra_hy.csv` (Fig 2B) | `250515_CalCurve_HumanYeast_Timbaux` search output | `diann_report.tsv` § | 2 |
+| `main/bruker_ultraII_hy.csv` (Fig 2B) | `B/asms/60SPD` | `diann_report.tsv` § | 2 |
+| `main/bruker_ultraII.csv` (S7 only) | `B/250320_Desnaux_UltraII_HumanYeast_22min` | `UltraII_60spd_100ng_CURVES_pep.tsv` † | 2 |
 | `supp_mnp0/bruker_{60,100}spd.csv` | `B/asms/{60,100}SPD` | `diann_report_noYEAST.tsv` | **0** |
 
-Maps are in `data/maps/`. **†** The two Bruker hardware datasets are hand-merged
-per-point `CURVES_pep` files; reshape into a DIA-NN report + A–N map first:
+The DIA-NN sets also need `--min_detections 3`. Maps are in `data/maps/`; the Ultra map for Fig 2B is `output/fig2b_human_yeast/ultra_map.csv`.
+**§** Unfiltered report, yeast included; yeast is removed after the fit. See
+[`docs/fom_provenance.md`](docs/fom_provenance.md).
+**†** Hand-merged per-point `CURVES_pep` file; reshape into a DIA-NN report + A–N map first:
 `python -m src.prep_curves_pep <CURVES_pep.tsv> report.tsv map.csv`, then run the tool
 on `report.tsv map.csv`. **Known problem:** this step drops empty values, so dilution
 levels with no reported human precursor never reach the tool. See
 [`docs/lod_missingness_note.md`](docs/lod_missingness_note.md); do not use it for new
 datasets.
 
+- **Fig 2 reads `fig2/`, not `main/`.** `src/drop_shared_sequences.py` removes human precursors
+  whose sequence also occurs in a yeast protein (I = L), and contaminants, from all six sets.
 - **Ultra vs Ultra II** are method-matched (60 SPD, 100 ng, 250310); the instrument
   identity is only the nickname — **Timbaux = Ultra**, **Desnaux = Ultra II**.
 - `legacy_mnp2/` (the before/after "before") is from the ORIGINAL pre-fix tool;
