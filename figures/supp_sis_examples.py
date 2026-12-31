@@ -4,7 +4,7 @@ A three-panel triptych illustrating the range of SIS peptide-response curve qual
 on the timsTOF Ultra: a clean quantifiable curve, a detectable-but-not-quantifiable
 curve, and a pure-background peptide with no usable response. Each panel is annotated
 with the fit R^2 (log and linear space), the median within-level replicate CV, and the
-LOD/LOQ/ULOQ from the committed figures of merit. No SIS peptide reaches saturation, so
+LOD/LOQ/ULOQ from the committed figures of merit. No SIS peptide gets a ULOQ, so
 ULOQ is inf throughout (see docs/diagnostics.md).
 
 Runs from committed artifacts only (output/sis_run/sis_melted.csv + fom_mnp0_msp2.csv);
