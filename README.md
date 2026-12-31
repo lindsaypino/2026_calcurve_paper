@@ -13,8 +13,7 @@ per CSV, the exact input, concentration map, `min_noise_points`, and producing c
 `legacy_mnp2/` stays frozen at the original pre-fix tool by design (before/after
 supplement).
 
-> **What's left to do:** see [`docs/TODO.md`](docs/TODO.md). Fig 2A and 2B have
-> new data (2026-12-29); the manuscript still has the earlier figure and counts.
+> **What's left to do:** see [`docs/TODO.md`](docs/TODO.md).
 
 ## Layout
 
@@ -41,6 +40,7 @@ data/
 tools/matrix-matched_calcurves/   the LOD/LOQ tool (submodule, pinned)
 output/                  generated figures (gitignored), plus small tracked run inputs:
   sis_run/               SIS peptide-response curve: inputs, maps, figures of merit
+  hela_load_series/      HeLa load series, ICC on/off (Supp S9): per-run ion currents
   fig2b_human_yeast/     scripts for the Fig 2A and 2B reports (human + yeast searches), 2B map
 docs/                    figure_manifest.md (panel -> script -> data -> settings),
                          TODO.md, fom_provenance.md, diagnostics.md, method notes
@@ -53,6 +53,7 @@ git clone --recurse-submodules <this repo>
 # or, if already cloned:  git submodule update --init --recursive
 python -m venv .venv && . .venv/Scripts/activate   # Windows; use bin/activate on *nix
 pip install -r requirements.txt
+pip install -r tools/matrix-matched_calcurves/requirements.txt   # the LOD/LOQ tool
 ```
 
 ## Regenerate figures
@@ -62,7 +63,7 @@ manuscript supplemental FOM tables, or regenerate from raw data (see below):
 
 ```bash
 python -m src.drop_shared_sequences   # once: makes fig2/ from main/ (needs the search FASTA)
-python run_all.py             # panels that read only FOM CSVs
+python run_all.py             # panels that need no raw MS data (FOM CSVs, simulations, S8, S9)
 python run_all.py --with-raw  # also the example-curve / RT-m/z-abundance figures (need raw MS data)
 ```
 

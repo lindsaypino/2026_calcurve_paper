@@ -7,11 +7,14 @@ commit noted in each section (`ffb1087` above the subsetting note, `61414c6` bel
 function names are the stable reference. The submodule is now pinned at `44e1765`, so
 exact line numbers may have drifted — search by function name, not line.
 
-## Settled: the 240610 SIS dataset has no ULOQ in it
+## Settled: no ULOQ can be called from the 240610 SIS dataset
 
 The candidate "Bruker dataset with a ULOQ"
 (`240610_SIS_peptide_response_Ultra_BC_refined`, a Skyline AQUA/SIS peptide-response
-curve on the timsTOF Ultra) **does not contain saturation.** Ran 2026-08-03.
+curve on the timsTOF Ultra) **gives no ULOQ for any peptide.** Ran 2026-08-03. That is not the
+same as no saturation: `LGQHLATEPLGTNSWER` flattens at the top level, but only there, and a ULOQ
+needs two levels on the plateau. Re-extracting the peaks with a narrower ion mobility window
+(2026-12-29) also gave no ULOQ. The cause of the flattening is not known.
 
 Design: 5 curve points, 3-fold serial dilution (0.00024692 → 0.02), triplicate = 15
 runs; 26 SIS peptides in groups A–E spiked at per-peptide `concentration_multiplier`
@@ -37,9 +40,10 @@ independently reproduced the analyst's own `Peptide Note` QC calls, including th
 
 **Why no ULOQ:** the clause `n_saturated >= min_saturation_points` fails 26/26; `n_sat`
 is 0 or 1, never 2. With 3-fold spacing two points share a plateau only if the top step
-ratio ≈ 1.0; measured top steps are 2.2–2.8 against a nominal 3.0. The curves are
-compressing slightly but still climbing at the highest level spiked.
-`LGQHLATEPLGTNSWER` (1.36) is the only one that visibly bends.
+ratio ≈ 1.0; most measured top steps are 2.2–2.8 against a nominal 3.0, so those curves are
+starting to compress but still climbing at the highest level spiked.
+`LGQHLATEPLGTNSWER` (1.36) is the only one that clearly bends. These curves therefore don't
+support saying that the linear range extends past the top level.
 
 Relaxing to `--min_saturation_points 1` produces 7 ULOQs, but they are artifacts, and
 the tool's own plots show why (see `output/diag_sis_uloq_toolfits.png`): the fitted
@@ -48,6 +52,33 @@ below the highest measured concentration in 7/7 and below the *second*-highest i
 By the CV metric the tool itself thresholds (CV of bootstrap-resampled means) the top
 point passes in 7/7. Conclusion: the `min_saturation_points=2` guard is doing its job;
 a real ULOQ needs new acquisition above the current top point, not a settings change.
+
+## Why Fig 2B has so many ULOQs
+
+Recorded 2026-12-31. **Likely cause: ion overload, with ion charge control (ICC) off.** It does
+not look like individual peaks saturating the detector.
+
+Of the plotted precursors with a finite LOD, 19.9% on the Ultra (8,771 of 43,998) and 22.3% on the
+Ultra II (12,791 of 57,382) also have a ULOQ, against less than 2% on the timsTOF SCP (Fig 2A).
+These are lower than the ULOQ counts in the Fig 2 tables, which include precursors with no finite
+LOD.
+
+What points to overload:
+- The 2B curves were acquired at 100 ng with ICC off.
+- In a separate HeLa load series on the same Ultra II (Supp S9), going from 100 to 1000 ng raised
+  the MS1 total ion current 1.1-fold with ICC off and 8.6-fold with ICC on. The ICC-on intensities
+  appear to be scaled up for the shorter accumulation time, so they show ion supply, not ions
+  counted. That is one injection per load and setting.
+- The whole population bends, not only the strongest signals. The most intense tenth of
+  precursors has the lowest ULOQ rate, and MS1 rolls off as much as MS2.
+
+What it does to fold changes: between 30% and 100% human, a true 3.3-fold change reads as 2.4-fold
+for the median precursor on both instruments.
+
+What is not settled:
+- There is no load series on the Ultra, so the direct evidence covers only the Ultra II.
+- Weak precursors bend more than overload alone predicts.
+- An error in mixing the dilution series is not fully excluded.
 
 ## Reusable: the ULOQ clause audit
 
@@ -83,22 +114,6 @@ accepted set the tool actually produced.
       `min_saturation_points`-independent, and that sensitivity has never been swept for
       the paper's datasets. Consider a supplementary sweep, or at least a Methods
       sentence.
-- [ ] Decide whether the SIS work earns a supplement. The defensible framings are "the
-      Ultra's linear range extends past the top of a 5-point SIS curve" and/or a clean
-      demonstration of the mnp=0 rescue (6/26 → 19/26 finite LODs).
-- [ ] **Decide whether to use `250528_Ultra2023_HumanYeast_100ng_Calcurves` for the ULOQ.**
-      Located 2026-12-23: it is a search of the 2023 Ultra human/yeast curve (100 ng, 50 ms
-      accumulation, 14 levels x 3 replicates), and all 42 raw runs exist. It is
-      matrix-matched, not an SIS curve. Not yet run for this purpose. The original search
-      notes follow. Named 2026-08-20 as a
-      possible replacement ULOQ dataset, but not found on this machine: not under
-      `2023_bruker_ultra/data/` (29 folders, no `250528_*`), not anywhere in
-      `G:/My Drive/Lindsay Pino/` to depth 6 for `*250528*` (only two unrelated
-      `code-benchmark_*_20250528.ipynb` notebooks), not in `G:/My Drive/` to depth 4 for
-      `*Ultra2023*`, not in `2025_calcurves_asms/data/`, not in `Downloads/`, and not
-      mentioned in this repo. It has the same design as the Timbaux/Desnaux curves in Fig 2.
-      That would be the better ULOQ candidate, because a matrix-matched curve can carry its top points into saturation,
-      which is what the 240610 SIS curve lacked.
 
 ## Open — worth a second look in the tool source (submodule)
 
@@ -118,18 +133,9 @@ accepted set the tool actually produced.
       ≥5-point gate in Methods — it silently makes a ULOQ impossible for ≤4-point
       curves, and isn't in the README settings table. (Methods states it as of 2026-12-29;
       the scaling question is still open.)
-- [x] **Document which CV the LOQ thresholds.** Done: Methods says it is the CV of the
-      bootstrap predictions, and that the ULOQ has no CV threshold. Lines 723–730 plot and threshold the CV
-      of bootstrap-resampled *means*, not the raw replicate CV — with n=3 that is a ~1.7×
-      difference and it directly sets the LOQ. Legitimate choice, but Methods should say
-      which. Related asymmetry worth a sentence: LOQ is CV-gated, ULOQ is purely
-      geometric with no CV check at all.
-- [x] **Cosmetic: ULOQ is drawn but never labeled.** Fixed in the tool
-      (matrix-matched_calcurves#28), but not in the version pinned here (`44e1765`), so plots
-      made with the pin still lack the label. `build_plots` draws the ULOQ
-      vertical in the top panel (line 700) but builds the legend from the *bottom*
-      subplot (line 759), which re-draws only LOD and LOQ (lines 734–740). So generated
-      PNGs show an unlabeled orange line and no ULOQ legend entry.
+- **Which CV the LOQ uses (settled).** It is the CV of the bootstrap predictions, not the raw
+  replicate CV; at n=3 the two differ by about 1.7x. The ULOQ has no CV threshold. Methods says
+  both.
 
 ## Artifacts
 

@@ -47,7 +47,7 @@ Supplement numbers follow the legends in the manuscript draft (2026-12-29).
 | Supp S1 before/after | `figures/supp_before_after.py` | `legacy_mnp2/` + `supp_mnp0/` | no |
 | Supp S2 tiers | `figures/supp_tiers.py` | `supp_mnp0/` | no |
 | Supp S3 RT/mz/abund (formerly Fig 3) | `figures/supp_rt_mz_abundance.py` | `legacy_mnp2/bruker_ultra.csv` + ultra `diann_report` | yes |
-| Supp S8 SIS examples (pending the SIS decision) | `figures/supp_sis_examples.py` | `output/sis_run/sis_melted.csv` + `fom_mnp0_msp2.csv`; refits peptides | no |
+| Supp S8 SIS examples (no ULOQ claim; script draws the earlier version) | `figures/supp_sis_examples.py` | `output/sis_run/sis_melted.csv` + `fom_mnp0_msp2.csv`; refits peptides | no |
 | Supp S4 bootstrap calibration | `figures/supp_bootstrap_calibration.py` | simulation only (ground truth known) | no |
 | Supp S5 curve spacing | `figures/supp_curve_spacing.py` | simulation + submodule `data/one_protein.csv` | no |
 | Supp S6 LOQ readout | `figures/supp_loq_readout.py` | simulation only (ground truth known) | no |
@@ -97,4 +97,4 @@ pass `--force` to recompute.
   interpolated crossing with an explicit no-crossing outcome essentially never
   does.
 
-See `docs/loq_grid_and_resampling_note.md` for the numbers and caveats.
+See `docs/loq_note.md` for the numbers and caveats.

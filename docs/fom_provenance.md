@@ -27,7 +27,7 @@ same peptide, and at different replicate counts those were not the same number.
 Concretely, on the Exploris examples, 200 → 100 replicates moved **AGLQFPVGR's LOQ
 from 0.326 to 0.373 (+14%)**; VFLENVIR (0.649) and YPIEHGIITNWDDMEK (0.651) did not
 move at all. A 14% swing from replicate count alone is the Monte-Carlo residual
-described in [`loq_stability_note.md`](loq_stability_note.md) — 100 is not
+described in [`loq_note.md`](loq_note.md) — 100 is not
 better-converged than 200, it is simply the value the tables use, so it is the value
 the panels must use.
 
@@ -174,8 +174,8 @@ Fig 2B detection/quantification counts and the Ultra-vs-Ultra II comparison are 
 
 Every non-legacy CSV above was regenerated against `6a017bb` (interpolated, design-matched
 LOQ readout; submodule pinned `ffff0e8`). LOD and ULOQ are unchanged by that switch (the fit
-is untouched); the LOQ shifts are small. Measured before/after and draft manuscript text are
-in [`loq_readout_change_impact.md`](loq_readout_change_impact.md). Every run exited cleanly
+is untouched); the LOQ shifts are small. The measured before/after is
+in [`loq_note.md`](loq_note.md). Every run exited cleanly
 (`rc=0`); rows and the count carrying an explicit `loq_no_crossing`/`loq_at_lod` note:
 
 | CSV | rows | loq-outcome notes |
@@ -192,7 +192,7 @@ in [`loq_readout_change_impact.md`](loq_readout_change_impact.md). Every run exi
 These counts predate the 2026-09-29 gate and no longer match the files; current counts are
 in the `notes` section above.
 
-(`exploris_dia` and `il15_prm` are in `loq_readout_change_impact.md`.) The section below is
+(`exploris_dia` and `il15_prm` are in [`loq_note.md`](loq_note.md).) The section below is
 historical — it documents the earlier 2026-08-12 densification pin (`ffb1087`), a no-op for
 the wide-format EncyclopeDIA data; the interpolated readout above is a separate later change
 that does move the LOQ.
@@ -260,8 +260,7 @@ a known ground truth showed the tool's existing case bootstrap is the best calib
 four schemes (bootstrap CV / true CV 0.96-0.97), while stratified, wild and Bayesian each
 understate uncertainty by 15-20%; the `--bootstrap stratified` flag written for that
 evaluation was reverted. See
-[`loq_grid_and_resampling_note.md`](loq_grid_and_resampling_note.md) and the now-superseded
-[`loq_stability_note.md`](loq_stability_note.md). The tool still uses case resampling
+[`loq_note.md`](loq_note.md). The tool still uses case resampling
 (`bin/calculate-loq.py` -> `_bootstrap_once`), as every CSV above was.
 
 The LOQ readout is **settled and merged** (matrix-matched_calcurves#21): the LOQ crossing is
@@ -269,4 +268,4 @@ interpolated on a grid matched to the dilution design, with an explicit no-cross
 replacing the grid-snap on a uniform grid. Merged as tool `6a017bb`; the submodule is pinned
 to it (`ffff0e8`, 2026-09-22), and every non-legacy CSV was regenerated with it (2026-09-23).
 LOD and ULOQ are unchanged; the LOQ shift is small (median -1.7% on exploris_dia, -0.8% on
-ultraII; see [`loq_readout_change_impact.md`](loq_readout_change_impact.md)).
+ultraII; see [`loq_note.md`](loq_note.md)).

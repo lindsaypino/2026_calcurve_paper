@@ -1,7 +1,7 @@
 # Note: the fit weights, and the arbitrary constant in them
 
 Working note for the methods discussion. Recorded 2026-08-11. Companion to
-[`loq_stability_note.md`](loq_stability_note.md).
+[`loq_note.md`](loq_note.md).
 
 **Not measured on the paper's datasets.** Numbers below come from
 `data/one_protein.csv`, the tool's 27-peptide sample dataset. They characterize the
