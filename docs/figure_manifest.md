@@ -43,6 +43,7 @@ Supplement numbers follow the legends in the manuscript draft (2026-12-29).
 | Supp S5 curve spacing | `figures/supp_curve_spacing.py` | simulation + submodule `data/one_protein.csv` | no |
 | Supp S6 LOQ readout | `figures/supp_loq_readout.py` | simulation only (ground truth known) | no |
 | Supp S7 ULOQ examples (linear) | `figures/fig_uloq_examples_linear.py` | Exploris/IL15 `.elib` + Ultra II `CURVES_pep` | yes |
+| Supp S9 HeLa load series, ICC on/off | `figures/supp_hela_load.py` | `output/hela_load_series/hela_load_ultraII.csv` (per-run TICs from `analysis.tdf`) | no |
 | *diag:* SIS curves | `figures/diag_sis_curves.py` | SIS Skyline export + `.sky` | yes |
 
 ## Provenance notes
