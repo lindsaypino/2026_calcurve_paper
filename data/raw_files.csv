@@ -1,0 +1,307 @@
+series,run,figures,instrument,gradient,accumulation_ms,level,human_fraction,peptide_load,ion_charge_control,replicate,deposit_status
+SCP_11min,230425_HumanYeast_11min_A_01.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,A,1,not available,not available,1,to deposit
+SCP_11min,230425_HumanYeast_11min_A_02.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,A,1,not available,not available,2,to deposit
+SCP_11min,230425_HumanYeast_11min_A_03.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,A,1,not available,not available,3,to deposit
+SCP_11min,230425_HumanYeast_11min_B_01.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,B,0.7,not available,not available,1,to deposit
+SCP_11min,230425_HumanYeast_11min_B_02.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,B,0.7,not available,not available,2,to deposit
+SCP_11min,230425_HumanYeast_11min_B_03.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,B,0.7,not available,not available,3,to deposit
+SCP_11min,230425_HumanYeast_11min_C_01.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,C,0.5,not available,not available,1,to deposit
+SCP_11min,230425_HumanYeast_11min_C_02.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,C,0.5,not available,not available,2,to deposit
+SCP_11min,230425_HumanYeast_11min_C_03.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,C,0.5,not available,not available,3,to deposit
+SCP_11min,230425_HumanYeast_11min_D_01.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,D,0.3,not available,not available,1,to deposit
+SCP_11min,230425_HumanYeast_11min_D_02.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,D,0.3,not available,not available,2,to deposit
+SCP_11min,230425_HumanYeast_11min_D_03.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,D,0.3,not available,not available,3,to deposit
+SCP_11min,230425_HumanYeast_11min_E_01.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,E,0.1,not available,not available,1,to deposit
+SCP_11min,230425_HumanYeast_11min_E_02.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,E,0.1,not available,not available,2,to deposit
+SCP_11min,230425_HumanYeast_11min_E_03.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,E,0.1,not available,not available,3,to deposit
+SCP_11min,230425_HumanYeast_11min_F_01.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,F,0.07,not available,not available,1,to deposit
+SCP_11min,230425_HumanYeast_11min_F_02.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,F,0.07,not available,not available,2,to deposit
+SCP_11min,230425_HumanYeast_11min_F_03.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,F,0.07,not available,not available,3,to deposit
+SCP_11min,230425_HumanYeast_11min_G_01.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,G,0.05,not available,not available,1,to deposit
+SCP_11min,230425_HumanYeast_11min_G_02.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,G,0.05,not available,not available,2,to deposit
+SCP_11min,230425_HumanYeast_11min_G_03.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,G,0.05,not available,not available,3,to deposit
+SCP_11min,230425_HumanYeast_11min_H_01.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,H,0.03,not available,not available,1,to deposit
+SCP_11min,230425_HumanYeast_11min_H_02.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,H,0.03,not available,not available,2,to deposit
+SCP_11min,230425_HumanYeast_11min_H_03.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,H,0.03,not available,not available,3,to deposit
+SCP_11min,230425_HumanYeast_11min_I_01.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,I,0.01,not available,not available,1,to deposit
+SCP_11min,230425_HumanYeast_11min_I_02.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,I,0.01,not available,not available,2,to deposit
+SCP_11min,230425_HumanYeast_11min_I_03.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,I,0.01,not available,not available,3,to deposit
+SCP_11min,230425_HumanYeast_11min_J_01.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,J,0.007,not available,not available,1,to deposit
+SCP_11min,230425_HumanYeast_11min_J_02.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,J,0.007,not available,not available,2,to deposit
+SCP_11min,230425_HumanYeast_11min_J_03.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,J,0.007,not available,not available,3,to deposit
+SCP_11min,230425_HumanYeast_11min_K_01.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,K,0.005,not available,not available,1,to deposit
+SCP_11min,230425_HumanYeast_11min_K_02.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,K,0.005,not available,not available,2,to deposit
+SCP_11min,230425_HumanYeast_11min_K_03.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,K,0.005,not available,not available,3,to deposit
+SCP_11min,230425_HumanYeast_11min_L_01.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,L,0.003,not available,not available,1,to deposit
+SCP_11min,230425_HumanYeast_11min_L_02.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,L,0.003,not available,not available,2,to deposit
+SCP_11min,230425_HumanYeast_11min_L_03.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,L,0.003,not available,not available,3,to deposit
+SCP_11min,230425_HumanYeast_11min_M_01.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,M,0.001,not available,not available,1,to deposit
+SCP_11min,230425_HumanYeast_11min_M_02.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,M,0.001,not available,not available,2,to deposit
+SCP_11min,230425_HumanYeast_11min_M_03.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,M,0.001,not available,not available,3,to deposit
+SCP_11min,230425_HumanYeast_11min_N_01.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,N,0,not available,not available,1,to deposit
+SCP_11min,230425_HumanYeast_11min_N_02.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,N,0,not available,not available,2,to deposit
+SCP_11min,230425_HumanYeast_11min_N_03.d,"1C, 2A",timsTOF SCP,Evosep 100 SPD,75,N,0,not available,not available,3,to deposit
+SCP_22min,230425_HumanYeast_22min_A_01.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,A,1,not available,not available,1,to deposit
+SCP_22min,230425_HumanYeast_22min_A_02.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,A,1,not available,not available,2,to deposit
+SCP_22min,230425_HumanYeast_22min_A_03.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,A,1,not available,not available,3,to deposit
+SCP_22min,230425_HumanYeast_22min_B_01.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,B,0.7,not available,not available,1,to deposit
+SCP_22min,230425_HumanYeast_22min_B_02.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,B,0.7,not available,not available,2,to deposit
+SCP_22min,230425_HumanYeast_22min_B_03.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,B,0.7,not available,not available,3,to deposit
+SCP_22min,230425_HumanYeast_22min_C_01.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,C,0.5,not available,not available,1,to deposit
+SCP_22min,230425_HumanYeast_22min_C_02.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,C,0.5,not available,not available,2,to deposit
+SCP_22min,230425_HumanYeast_22min_C_03.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,C,0.5,not available,not available,3,to deposit
+SCP_22min,230425_HumanYeast_22min_D_01.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,D,0.3,not available,not available,1,to deposit
+SCP_22min,230425_HumanYeast_22min_D_02.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,D,0.3,not available,not available,2,to deposit
+SCP_22min,230425_HumanYeast_22min_D_03.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,D,0.3,not available,not available,3,to deposit
+SCP_22min,230425_HumanYeast_22min_E_01.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,E,0.1,not available,not available,1,to deposit
+SCP_22min,230425_HumanYeast_22min_E_02.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,E,0.1,not available,not available,2,to deposit
+SCP_22min,230425_HumanYeast_22min_E_03.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,E,0.1,not available,not available,3,to deposit
+SCP_22min,230425_HumanYeast_22min_F_01.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,F,0.07,not available,not available,1,to deposit
+SCP_22min,230425_HumanYeast_22min_F_02.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,F,0.07,not available,not available,2,to deposit
+SCP_22min,230425_HumanYeast_22min_F_03.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,F,0.07,not available,not available,3,to deposit
+SCP_22min,230425_HumanYeast_22min_G_01.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,G,0.05,not available,not available,1,to deposit
+SCP_22min,230425_HumanYeast_22min_G_02.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,G,0.05,not available,not available,2,to deposit
+SCP_22min,230425_HumanYeast_22min_G_03.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,G,0.05,not available,not available,3,to deposit
+SCP_22min,230425_HumanYeast_22min_H_01.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,H,0.03,not available,not available,1,to deposit
+SCP_22min,230425_HumanYeast_22min_H_02.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,H,0.03,not available,not available,2,to deposit
+SCP_22min,230425_HumanYeast_22min_H_03.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,H,0.03,not available,not available,3,to deposit
+SCP_22min,230425_HumanYeast_22min_I_01.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,I,0.01,not available,not available,1,to deposit
+SCP_22min,230425_HumanYeast_22min_I_02.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,I,0.01,not available,not available,2,to deposit
+SCP_22min,230425_HumanYeast_22min_I_03.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,I,0.01,not available,not available,3,to deposit
+SCP_22min,230425_HumanYeast_22min_J_01.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,J,0.007,not available,not available,1,to deposit
+SCP_22min,230425_HumanYeast_22min_J_02.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,J,0.007,not available,not available,2,to deposit
+SCP_22min,230425_HumanYeast_22min_J_03.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,J,0.007,not available,not available,3,to deposit
+SCP_22min,230425_HumanYeast_22min_K_01.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,K,0.005,not available,not available,1,to deposit
+SCP_22min,230425_HumanYeast_22min_K_02.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,K,0.005,not available,not available,2,to deposit
+SCP_22min,230425_HumanYeast_22min_K_03.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,K,0.005,not available,not available,3,to deposit
+SCP_22min,230425_HumanYeast_22min_L_01.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,L,0.003,not available,not available,1,to deposit
+SCP_22min,230425_HumanYeast_22min_L_02.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,L,0.003,not available,not available,2,to deposit
+SCP_22min,230425_HumanYeast_22min_L_03.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,L,0.003,not available,not available,3,to deposit
+SCP_22min,230425_HumanYeast_22min_M_01.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,M,0.001,not available,not available,1,to deposit
+SCP_22min,230425_HumanYeast_22min_M_02.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,M,0.001,not available,not available,2,to deposit
+SCP_22min,230425_HumanYeast_22min_M_03.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,M,0.001,not available,not available,3,to deposit
+SCP_22min,230425_HumanYeast_22min_N_01.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,N,0,not available,not available,1,to deposit
+SCP_22min,230425_HumanYeast_22min_N_02.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,N,0,not available,not available,2,to deposit
+SCP_22min,230425_HumanYeast_22min_N_03.d,"1C, 2A",timsTOF SCP,Evosep 60 SPD,75,N,0,not available,not available,3,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_A_R1_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,A,1,100 ng,off,1,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_A_R2_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,A,1,100 ng,off,2,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_A_R3_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,A,1,100 ng,off,3,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_B_R1_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,B,0.7,100 ng,off,1,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_B_R2_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,B,0.7,100 ng,off,2,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_B_R3_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,B,0.7,100 ng,off,3,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_C_R1_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,C,0.5,100 ng,off,1,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_C_R2_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,C,0.5,100 ng,off,2,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_C_R3_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,C,0.5,100 ng,off,3,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_D_R1_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,D,0.3,100 ng,off,1,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_D_R2_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,D,0.3,100 ng,off,2,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_D_R3_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,D,0.3,100 ng,off,3,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_E_R1_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,E,0.1,100 ng,off,1,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_E_R2_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,E,0.1,100 ng,off,2,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_E_R3_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,E,0.1,100 ng,off,3,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_F_R1_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,F,0.07,100 ng,off,1,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_F_R2_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,F,0.07,100 ng,off,2,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_F_R3_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,F,0.07,100 ng,off,3,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_G_R1_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,G,0.05,100 ng,off,1,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_G_R2_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,G,0.05,100 ng,off,2,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_G_R3_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,G,0.05,100 ng,off,3,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_H_R1_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,H,0.03,100 ng,off,1,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_H_R2_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,H,0.03,100 ng,off,2,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_H_R3_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,H,0.03,100 ng,off,3,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_I_R1_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,I,0.01,100 ng,off,1,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_I_R2_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,I,0.01,100 ng,off,2,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_I_R3_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,I,0.01,100 ng,off,3,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_J_R1_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,J,0.007,100 ng,off,1,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_J_R2_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,J,0.007,100 ng,off,2,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_J_R3_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,J,0.007,100 ng,off,3,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_K_R1_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,K,0.005,100 ng,off,1,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_K_R2_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,K,0.005,100 ng,off,2,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_K_R3_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,K,0.005,100 ng,off,3,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_L_R1_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,L,0.003,100 ng,off,1,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_L_R2_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,L,0.003,100 ng,off,2,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_L_R3_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,L,0.003,100 ng,off,3,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_M_R1_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,M,0.001,100 ng,off,1,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_M_R2_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,M,0.001,100 ng,off,2,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_M_R3_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,M,0.001,100 ng,off,3,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_N_R1_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,N,0,100 ng,off,1,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_N_R2_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,N,0,100 ng,off,2,to deposit
+Ultra_60SPD,250310_Ultra_HumanYeast_Timbaux_100ng_75ms_60SPD_N_R3_DIA.d,"1C, 2B",timsTOF Ultra,Evosep 60 SPD,75,N,0,100 ng,off,3,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_A_R1_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,A,1,100 ng,off,1,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_A_R2_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,A,1,100 ng,off,2,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_A_R3_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,A,1,100 ng,off,3,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_B_R1_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,B,0.7,100 ng,off,1,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_B_R2_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,B,0.7,100 ng,off,2,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_B_R3_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,B,0.7,100 ng,off,3,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_C_R1_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,C,0.5,100 ng,off,1,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_C_R2_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,C,0.5,100 ng,off,2,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_C_R3_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,C,0.5,100 ng,off,3,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_D_R1_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,D,0.3,100 ng,off,1,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_D_R2_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,D,0.3,100 ng,off,2,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_D_R3_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,D,0.3,100 ng,off,3,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_E_R1_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,E,0.1,100 ng,off,1,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_E_R2_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,E,0.1,100 ng,off,2,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_E_R3_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,E,0.1,100 ng,off,3,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_F_R1_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,F,0.07,100 ng,off,1,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_F_R2_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,F,0.07,100 ng,off,2,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_F_R3_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,F,0.07,100 ng,off,3,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_G_R1_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,G,0.05,100 ng,off,1,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_G_R2_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,G,0.05,100 ng,off,2,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_G_R3_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,G,0.05,100 ng,off,3,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_H_R1_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,H,0.03,100 ng,off,1,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_H_R2_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,H,0.03,100 ng,off,2,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_H_R3_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,H,0.03,100 ng,off,3,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_I_R1_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,I,0.01,100 ng,off,1,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_I_R2_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,I,0.01,100 ng,off,2,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_I_R3_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,I,0.01,100 ng,off,3,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_J_R1_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,J,0.007,100 ng,off,1,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_J_R2_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,J,0.007,100 ng,off,2,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_J_R3_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,J,0.007,100 ng,off,3,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_K_R1_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,K,0.005,100 ng,off,1,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_K_R2_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,K,0.005,100 ng,off,2,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_K_R3_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,K,0.005,100 ng,off,3,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_L_R1_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,L,0.003,100 ng,off,1,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_L_R2_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,L,0.003,100 ng,off,2,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_L_R3_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,L,0.003,100 ng,off,3,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_M_R1_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,M,0.001,100 ng,off,1,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_M_R2_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,M,0.001,100 ng,off,2,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_M_R3_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,M,0.001,100 ng,off,3,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_N_R1_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,N,0,100 ng,off,1,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_N_R2_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,N,0,100 ng,off,2,to deposit
+UltraII_60SPD,250310_Ultra_HumanYeast_Desnaux_100ng_75ms_60SPD_N_R3_DIA.d,"1C, 2B, 2C, S1, S2, S7",timsTOF Ultra II,Evosep 60 SPD,75,N,0,100 ng,off,3,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_A_R1_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,A,1,100 ng,off,1,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_A_R2_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,A,1,100 ng,off,2,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_A_R3_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,A,1,100 ng,off,3,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_B_R1_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,B,0.7,100 ng,off,1,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_B_R2_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,B,0.7,100 ng,off,2,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_B_R3_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,B,0.7,100 ng,off,3,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_C_R1_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,C,0.5,100 ng,off,1,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_C_R2_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,C,0.5,100 ng,off,2,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_C_R3_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,C,0.5,100 ng,off,3,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_D_R1_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,D,0.3,100 ng,off,1,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_D_R2_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,D,0.3,100 ng,off,2,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_D_R3_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,D,0.3,100 ng,off,3,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_E_R1_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,E,0.1,100 ng,off,1,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_E_R2_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,E,0.1,100 ng,off,2,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_E_R3_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,E,0.1,100 ng,off,3,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_F_R1_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,F,0.07,100 ng,off,1,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_F_R2_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,F,0.07,100 ng,off,2,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_F_R3_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,F,0.07,100 ng,off,3,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_G_R1_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,G,0.05,100 ng,off,1,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_G_R2_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,G,0.05,100 ng,off,2,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_G_R3_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,G,0.05,100 ng,off,3,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_H_R1_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,H,0.03,100 ng,off,1,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_H_R2_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,H,0.03,100 ng,off,2,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_H_R3_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,H,0.03,100 ng,off,3,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_I_R1_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,I,0.01,100 ng,off,1,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_I_R2_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,I,0.01,100 ng,off,2,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_I_R3_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,I,0.01,100 ng,off,3,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_J_R1_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,J,0.007,100 ng,off,1,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_J_R2_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,J,0.007,100 ng,off,2,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_J_R3_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,J,0.007,100 ng,off,3,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_K_R1_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,K,0.005,100 ng,off,1,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_K_R2_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,K,0.005,100 ng,off,2,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_K_R3_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,K,0.005,100 ng,off,3,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_L_R1_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,L,0.003,100 ng,off,1,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_L_R2_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,L,0.003,100 ng,off,2,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_L_R3_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,L,0.003,100 ng,off,3,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_M_R1_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,M,0.001,100 ng,off,1,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_M_R2_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,M,0.001,100 ng,off,2,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_M_R3_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,M,0.001,100 ng,off,3,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_N_R1_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,N,0,100 ng,off,1,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_N_R2_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,N,0,100 ng,off,2,to deposit
+UltraII_100SPD,250310_Ultra_HumanYeast_Desnaux_100ng_50ms_100SPD_N_R3_DIA.d,"S1, S2",timsTOF Ultra II,Evosep 100 SPD,50,N,0,100 ng,off,3,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_A_01.d,1C,timsTOF Ultra,Evosep 60 SPD,75,A,1,100 ng,not available,1,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_A_02.d,1C,timsTOF Ultra,Evosep 60 SPD,75,A,1,100 ng,not available,2,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_A_03.d,1C,timsTOF Ultra,Evosep 60 SPD,75,A,1,100 ng,not available,3,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_B_01.d,1C,timsTOF Ultra,Evosep 60 SPD,75,B,0.7,100 ng,not available,1,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_B_02.d,1C,timsTOF Ultra,Evosep 60 SPD,75,B,0.7,100 ng,not available,2,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_B_03.d,1C,timsTOF Ultra,Evosep 60 SPD,75,B,0.7,100 ng,not available,3,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_C_01.d,1C,timsTOF Ultra,Evosep 60 SPD,75,C,0.5,100 ng,not available,1,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_C_02.d,1C,timsTOF Ultra,Evosep 60 SPD,75,C,0.5,100 ng,not available,2,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_C_03.d,1C,timsTOF Ultra,Evosep 60 SPD,75,C,0.5,100 ng,not available,3,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_D_01.d,1C,timsTOF Ultra,Evosep 60 SPD,75,D,0.3,100 ng,not available,1,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_D_02.d,1C,timsTOF Ultra,Evosep 60 SPD,75,D,0.3,100 ng,not available,2,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_D_03.d,1C,timsTOF Ultra,Evosep 60 SPD,75,D,0.3,100 ng,not available,3,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_E_01.d,1C,timsTOF Ultra,Evosep 60 SPD,75,E,0.1,100 ng,not available,1,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_E_02.d,1C,timsTOF Ultra,Evosep 60 SPD,75,E,0.1,100 ng,not available,2,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_E_03.d,1C,timsTOF Ultra,Evosep 60 SPD,75,E,0.1,100 ng,not available,3,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_F_01.d,1C,timsTOF Ultra,Evosep 60 SPD,75,F,0.07,100 ng,not available,1,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_F_02.d,1C,timsTOF Ultra,Evosep 60 SPD,75,F,0.07,100 ng,not available,2,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_F_03.d,1C,timsTOF Ultra,Evosep 60 SPD,75,F,0.07,100 ng,not available,3,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_G_01.d,1C,timsTOF Ultra,Evosep 60 SPD,75,G,0.05,100 ng,not available,1,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_G_02.d,1C,timsTOF Ultra,Evosep 60 SPD,75,G,0.05,100 ng,not available,2,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_G_03.d,1C,timsTOF Ultra,Evosep 60 SPD,75,G,0.05,100 ng,not available,3,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_H_01.d,1C,timsTOF Ultra,Evosep 60 SPD,75,H,0.03,100 ng,not available,1,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_H_02.d,1C,timsTOF Ultra,Evosep 60 SPD,75,H,0.03,100 ng,not available,2,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_H_03.d,1C,timsTOF Ultra,Evosep 60 SPD,75,H,0.03,100 ng,not available,3,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_I_01.d,1C,timsTOF Ultra,Evosep 60 SPD,75,I,0.01,100 ng,not available,1,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_I_02.d,1C,timsTOF Ultra,Evosep 60 SPD,75,I,0.01,100 ng,not available,2,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_I_03.d,1C,timsTOF Ultra,Evosep 60 SPD,75,I,0.01,100 ng,not available,3,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_J_01.d,1C,timsTOF Ultra,Evosep 60 SPD,75,J,0.007,100 ng,not available,1,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_J_02.d,1C,timsTOF Ultra,Evosep 60 SPD,75,J,0.007,100 ng,not available,2,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_J_03.d,1C,timsTOF Ultra,Evosep 60 SPD,75,J,0.007,100 ng,not available,3,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_K_01.d,1C,timsTOF Ultra,Evosep 60 SPD,75,K,0.005,100 ng,not available,1,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_K_02.d,1C,timsTOF Ultra,Evosep 60 SPD,75,K,0.005,100 ng,not available,2,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_K_03.d,1C,timsTOF Ultra,Evosep 60 SPD,75,K,0.005,100 ng,not available,3,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_L_01.d,1C,timsTOF Ultra,Evosep 60 SPD,75,L,0.003,100 ng,not available,1,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_L_02.d,1C,timsTOF Ultra,Evosep 60 SPD,75,L,0.003,100 ng,not available,2,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_L_03.d,1C,timsTOF Ultra,Evosep 60 SPD,75,L,0.003,100 ng,not available,3,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_M_01.d,1C,timsTOF Ultra,Evosep 60 SPD,75,M,0.001,100 ng,not available,1,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_M_02.d,1C,timsTOF Ultra,Evosep 60 SPD,75,M,0.001,100 ng,not available,2,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_M_03.d,1C,timsTOF Ultra,Evosep 60 SPD,75,M,0.001,100 ng,not available,3,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_N_01.d,1C,timsTOF Ultra,Evosep 60 SPD,50,N,0,100 ng,not available,1,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_N_02.d,1C,timsTOF Ultra,Evosep 60 SPD,50,N,0,100 ng,not available,2,to deposit
+Ultra2023_75ms,231117_HumanYeast_100ng_B75ms_22min_N_03.d,1C,timsTOF Ultra,Evosep 60 SPD,50,N,0,100 ng,not available,3,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_A_01_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,A,1,100 ng,not available,1,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_A_02_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,A,1,100 ng,not available,2,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_A_03_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,A,1,100 ng,not available,3,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_B_01_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,B,0.7,100 ng,not available,1,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_B_02_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,B,0.7,100 ng,not available,2,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_B_03_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,B,0.7,100 ng,not available,3,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_C_01_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,C,0.5,100 ng,not available,1,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_C_02_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,C,0.5,100 ng,not available,2,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_C_03_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,C,0.5,100 ng,not available,3,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_D_01_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,D,0.3,100 ng,not available,1,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_D_02_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,D,0.3,100 ng,not available,2,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_D_03_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,D,0.3,100 ng,not available,3,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_E_01_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,E,0.1,100 ng,not available,1,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_E_02_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,E,0.1,100 ng,not available,2,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_E_03_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,E,0.1,100 ng,not available,3,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_F_01_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,F,0.07,100 ng,not available,1,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_F_02_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,F,0.07,100 ng,not available,2,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_F_03_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,F,0.07,100 ng,not available,3,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_G_01_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,G,0.05,100 ng,not available,1,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_G_02_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,G,0.05,100 ng,not available,2,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_G_03_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,G,0.05,100 ng,not available,3,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_H_01_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,H,0.03,100 ng,not available,1,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_H_02_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,H,0.03,100 ng,not available,2,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_H_03_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,H,0.03,100 ng,not available,3,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_I_01_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,I,0.01,100 ng,not available,1,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_I_02_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,I,0.01,100 ng,not available,2,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_I_03_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,I,0.01,100 ng,not available,3,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_J_01_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,J,0.007,100 ng,not available,1,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_J_02_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,J,0.007,100 ng,not available,2,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_J_03_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,J,0.007,100 ng,not available,3,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_K_01_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,K,0.005,100 ng,not available,1,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_K_02_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,K,0.005,100 ng,not available,2,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_K_03_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,K,0.005,100 ng,not available,3,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_L_01_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,L,0.003,100 ng,not available,1,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_L_02_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,L,0.003,100 ng,not available,2,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_L_03_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,L,0.003,100 ng,not available,3,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_M_01_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,M,0.001,100 ng,not available,1,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_M_02_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,M,0.001,100 ng,not available,2,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_M_03_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,M,0.001,100 ng,not available,3,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_N_01_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,N,0,100 ng,not available,1,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_N_02_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,N,0,100 ng,not available,2,to deposit
+Ultra2023_50ms,231117_HumanYeast_100ng_B50ms_22min_N_03_reinj.d,"S1, S2, S3",timsTOF Ultra,Evosep 60 SPD,50,N,0,100 ng,not available,3,to deposit
+HeLa_load,250225_Desnaux_100ng_Hela_ICC_off_DIA.d,S9,timsTOF Ultra II,Evosep 60 SPD,75,,1,100 ng,off,1,to deposit
+HeLa_load,250225_Desnaux_200ng_Hela_ICC_off_DIA.d,S9,timsTOF Ultra II,Evosep 60 SPD,75,,1,200 ng,off,1,to deposit
+HeLa_load,250225_Desnaux_300ng_Hela_ICC_off_DIA.d,S9,timsTOF Ultra II,Evosep 60 SPD,75,,1,300 ng,off,1,to deposit
+HeLa_load,250225_Desnaux_400ng_Hela_ICC_off_DIA.d,S9,timsTOF Ultra II,Evosep 60 SPD,75,,1,400 ng,off,1,to deposit
+HeLa_load,250225_Desnaux_500ng_Hela_ICC_off_DIA.d,S9,timsTOF Ultra II,Evosep 60 SPD,75,,1,500 ng,off,1,to deposit
+HeLa_load,250225_Desnaux_1000ng_Hela_ICC_off_DIA.d,S9,timsTOF Ultra II,Evosep 60 SPD,75,,1,1000 ng,off,1,to deposit
+HeLa_load,250225_Desnaux_100ng_Hela_ICC_on_DIA.d,S9,timsTOF Ultra II,Evosep 60 SPD,variable,,1,100 ng,on,1,to deposit
+HeLa_load,250225_Desnaux_200ng_Hela_ICC_on_DIA.d,S9,timsTOF Ultra II,Evosep 60 SPD,variable,,1,200 ng,on,1,to deposit
+HeLa_load,250225_Desnaux_300ng_Hela_ICC_on_DIA.d,S9,timsTOF Ultra II,Evosep 60 SPD,variable,,1,300 ng,on,1,to deposit
+HeLa_load,250225_Desnaux_400ng_Hela_ICC_on_DIA.d,S9,timsTOF Ultra II,Evosep 60 SPD,variable,,1,400 ng,on,1,to deposit
+HeLa_load,250225_Desnaux_500ng_Hela_ICC_on_DIA.d,S9,timsTOF Ultra II,Evosep 60 SPD,variable,,1,500 ng,on,1,to deposit
+HeLa_load,250225_Desnaux_1000ng_Hela_ICC_on_DIA.d,S9,timsTOF Ultra II,Evosep 60 SPD,variable,,1,1000 ng,on,1,to deposit
