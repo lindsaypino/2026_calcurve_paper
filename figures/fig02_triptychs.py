@@ -37,7 +37,7 @@ FIG_W = 3.25
 LEFT, RIGHT, COL_GAP = 0.33, 0.04, 0.07
 HEAD_H = 0.14                         # LOD / LOQ / ULOQ headings, above A only
 BOTTOM = 0.32
-LEGEND_H, DENS_H, STRIP_H = 0.17, 1.02, 0.36
+LEGEND_H, DENS_H, STRIP_H = 0.17, 0.60, 0.36
 ROW_H, ROW_GAP = LEGEND_H + DENS_H + STRIP_H, 0.10
 AX_W = (FIG_W - LEFT - RIGHT - 2 * COL_GAP) / 3
 FIG_H = HEAD_H + BOTTOM + len(ROWS) * ROW_H + (len(ROWS) - 1) * ROW_GAP
@@ -106,7 +106,7 @@ def main():
             ax.tick_params(axis="x", length=0, labelbottom=False)
             ax.tick_params(axis="y", labelleft=i == 0)
             strip.tick_params(axis="x", labelbottom=last)
-        first.yaxis.set_major_locator(MaxNLocator(4, integer=True))
+        first.yaxis.set_major_locator(MaxNLocator(3, integer=True))
         first.set_ylim(0, None)
 
         # letter and legend share one line above the row
