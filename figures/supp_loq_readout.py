@@ -249,7 +249,7 @@ for k, (rd, fam) in enumerate([("current", "uniform"), ("current", "log"),
     j = pd.concat([p1, p4], axis=1, keys=["g1", "g4"]).dropna()
     data.append((np.abs(j.g4 - j.g1) / j.g1 * 100).to_numpy())
     pos.append(k + 1)
-    labels.append(f"{rd}\n{fam}")
+    labels.append(f"{'2020' if rd == 'current' else rd}\n{fam}")
     colors.append(C_CUR if rd == "current" else C_INT)
 bp = ax.boxplot(data, positions=pos, patch_artist=True, showfliers=False, widths=0.6,
                 medianprops=dict(color="white", lw=2))
@@ -295,7 +295,7 @@ cur_rate = [float((np.isfinite(b[(b.grid == g) & (b.reader == "current")].loq)).
 int_rate = [float((np.isfinite(b[(b.grid == g) & (b.reader == "interp")].loq)).mean())
             for g in GRIDS]
 ax.bar(xs - w / 2, [v * 100 for v in cur_rate], width=w, color=C_CUR,
-       label="current rule")
+       label="2020 rule")
 ax.bar(xs + w / 2, [v * 100 for v in int_rate], width=w, color=C_INT,
        label="interpolated + explicit")
 ax.set_xticks(xs)

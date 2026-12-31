@@ -315,7 +315,7 @@ ax.annotate(f"of the {len(piv)} that survive, median {med:.1f}x higher",
 
 ax = fig.add_subplot(gs[2, 2:])
 order = ["uniform", "log", "measured"]
-labels = ["uniform (the tool)", "log-spaced", "measured levels"]
+labels = ["uniform (2020)", "log-spaced", "measured levels"]
 res = [int(((grids["grid"] == g) & (grids["outcome"] == "resolved")).sum()) for g in order]
 noc = [int(((grids["grid"] == g) & (grids["outcome"] == "no_crossing")).sum()) for g in order]
 xs = np.arange(len(order))
