@@ -17,7 +17,7 @@ All LOD/LOQ/ULOQ come from `calculate-loq.py` (`tools/matrix-matched_calcurves`,
 | Bruker 60SPD_pr | Ultra II, 60 SPD | DIA-NN `pr_matrix` (normalized) | 2 | `main/bruker_60spd_pr.csv` |
 | Bruker Ultra | timsTOF Ultra (Timbaux), 60 SPD | DIA-NN `diann_report`, human + yeast, unfiltered | 2 | `main/bruker_ultra_hy.csv` |
 | Bruker Ultra II | timsTOF Ultra II (Desnaux), 60 SPD | DIA-NN `diann_report`, human + yeast, unfiltered | 2 | `main/bruker_ultraII_hy.csv` |
-| Bruker Ultra II, old search (S7 only) | same runs | per-level human-only `CURVES_pep`, levels A–K | 2 | `main/bruker_ultraII.csv` |
+| Bruker Ultra II, old search (no figure now) | same runs | per-level human-only `CURVES_pep`, levels A–K | 2 | `main/bruker_ultraII.csv` |
 | Ultra 50 ms, no level N (S11) | timsTOF Ultra, 22 min, 100 ng, 50 ms | DIA-NN `diann_report`, human only, 13 levels | 2 | `main/bruker_ultra_50ms_noN.csv` |
 | Ultra 75 ms, no level N (S11) | timsTOF Ultra, 22 min, 100 ng, 75 ms | DIA-NN `diann_report`, human only, 13 levels | 2 | `main/bruker_ultra_75ms_noN.csv` |
 | SIS peptide response | timsTOF Ultra, 17 min, 5-pt 3-fold | Skyline `Peptide Total Area Fragment` | **0** (never reaches noise) | `output/sis_run/fom_mnp0_msp2.csv` (heavy-only); no ULOQ — see [`diagnostics.md`](diagnostics.md) + the good/bad/ugly supplement |
@@ -32,8 +32,8 @@ removes human precursors whose sequence also occurs in a yeast protein (I = L), 
 accumulation time (75 vs 50 ms). It is now the timsTOF SCP at 11 vs 22 min.
 
 **Fig 2B was rerun on 2026-12-29.** The earlier `CURVES_pep` inputs were missing their lowest
-dilution levels; see [`lod_missingness_note.md`](lod_missingness_note.md). `CURVES_pep` is now
-used only by the linear ULOQ examples (S7).
+dilution levels; see [`lod_missingness_note.md`](lod_missingness_note.md). No figure
+uses `CURVES_pep` now.
 
 ## Panels
 
@@ -55,7 +55,7 @@ Supplement numbers follow the legends in the manuscript draft (2026-12-29).
 | Supp S4 bootstrap calibration | `figures/supp_bootstrap_calibration.py` | simulation only (ground truth known) | no |
 | Supp S5 curve spacing | `figures/supp_curve_spacing.py` | simulation + submodule `data/one_protein.csv` | no |
 | Supp S6 LOQ readout | `figures/supp_loq_readout.py` | simulation only (ground truth known) | no |
-| Supp S7 ULOQ examples (linear) | `figures/fig_uloq_examples_linear.py` | Exploris/IL15 `.elib` + Ultra II `CURVES_pep` | yes |
+| Supp S7 ULOQ examples (linear) | `figures/fig_uloq_examples_linear.py` | `fig2/bruker_ultraII_hy.csv` + the Ultra II human + yeast `diann_report.tsv` (`ultraII_diann_report` in `config.yaml`); refits two precursors | yes |
 | Supp S9 HeLa load series, ICC on/off | `figures/supp_hela_load.py` | `output/hela_load_series/hela_load_ultraII.csv` (per-run TICs from `analysis.tdf`) | no |
 | Supp S11 accumulation time, 50 vs 75 ms | `figures/supp_accumulation_time.py` (drawing code from `fig02_triptychs.py`) | `fig2/bruker_ultra_{50,75}ms_noN.csv` | no |
 | *diag:* SIS curves | `figures/diag_sis_curves.py` | SIS Skyline export + `.sky` | yes |

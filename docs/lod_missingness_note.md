@@ -116,7 +116,7 @@ all levels, read from `diann_report.tsv`. The size of each effect was not measur
 the reason the gate now removes so much less. The earlier counts also lack the shared-peptide
 filter, which removes less than 1% of precursors.
 
-`CURVES_pep` is now used only by the linear ULOQ examples (S7). Don't use it for new datasets.
+No figure uses `CURVES_pep` now. Don't use it for new datasets.
 
 ## Reproducing
 

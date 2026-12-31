@@ -102,7 +102,7 @@ Per dataset (paths relative to the Google Drive roots in `config.yaml`; `A` =
 | `main/bruker_ultra_hy.csv` (Fig 2B) | `250515_CalCurve_HumanYeast_Timbaux` search output | `diann_report.tsv` § | 2 |
 | `main/bruker_ultraII_hy.csv` (Fig 2B) | `B/asms/60SPD` | `diann_report.tsv` § | 2 |
 | `main/bruker_ultra_{50,75}ms_noN.csv` (S11) | 50 and 75 ms timsTOF Ultra search output | `diann_report.tsv`, human precursors, without level N | 2 |
-| `main/bruker_ultraII.csv` (S7 only) | `B/250320_Desnaux_UltraII_HumanYeast_22min` | `UltraII_60spd_100ng_CURVES_pep.tsv` † | 2 |
+| `main/bruker_ultraII.csv` (no figure now) | `B/250320_Desnaux_UltraII_HumanYeast_22min` | `UltraII_60spd_100ng_CURVES_pep.tsv` † | 2 |
 | `supp_mnp0/bruker_{60,100}spd.csv` | `B/asms/{60,100}SPD` | `diann_report_noYEAST.tsv` | **0** |
 
 The DIA-NN sets also need `--min_detections 3`. Maps are in `data/maps/`; the Ultra map for Fig 2B is `output/fig2b_human_yeast/ultra_map.csv`.
