@@ -53,6 +53,7 @@ git clone --recurse-submodules <this repo>
 # or, if already cloned:  git submodule update --init --recursive
 python -m venv .venv && . .venv/Scripts/activate   # Windows; use bin/activate on *nix
 pip install -r requirements.txt
+pip install -r tools/matrix-matched_calcurves/requirements.txt   # the LOD/LOQ tool
 ```
 
 ## Regenerate figures
