@@ -13,7 +13,7 @@ All LOD/LOQ/ULOQ come from `calculate-loq.py` (`tools/matrix-matched_calcurves`,
 | SCP 11 min | timsTOF SCP, 11 min, 75 ms | DIA-NN `diann_report`, human + yeast, unfiltered | 2 | `main/bruker_scp_11min_hy.csv` |
 | SCP 22 min | timsTOF SCP, 22 min, 75 ms | DIA-NN `diann_report`, human + yeast, unfiltered | 2 | `main/bruker_scp_22min_hy.csv` |
 | Bruker 60SPD | Ultra II, 60 SPD | DIA-NN `diann_report` (quantms) | 2 | `main/bruker_60spd.csv` |
-| Bruker 100SPD (no figure now) | Ultra II, 100 SPD | DIA-NN `diann_report` (quantms) | 2 | `main/bruker_100spd.csv` |
+| Bruker 100SPD (S1 and S2 only) | Ultra II, 100 SPD | DIA-NN `diann_report` (quantms) | 2 | `main/bruker_100spd.csv` |
 | Bruker 60SPD_pr | Ultra II, 60 SPD | DIA-NN `pr_matrix` (normalized) | 2 | `main/bruker_60spd_pr.csv` |
 | Bruker Ultra | timsTOF Ultra (Timbaux), 60 SPD | DIA-NN `diann_report`, human + yeast, unfiltered | 2 | `main/bruker_ultra_hy.csv` |
 | Bruker Ultra II | timsTOF Ultra II (Desnaux), 60 SPD | DIA-NN `diann_report`, human + yeast, unfiltered | 2 | `main/bruker_ultraII_hy.csv` |
@@ -34,6 +34,8 @@ dilution levels; see [`lod_missingness_note.md`](lod_missingness_note.md). `CURV
 used only by the linear ULOQ examples (S7).
 
 ## Panels
+
+The raw files behind each figure, and their deposit status, are in [`raw_files.md`](raw_files.md).
 
 Supplement numbers follow the legends in the manuscript draft (2026-12-29).
 

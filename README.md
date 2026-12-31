@@ -36,6 +36,7 @@ data/
     supp_mnp0/           DIA-NN datasets re-run at min_noise_points=0 (supplement)
     legacy_mnp2/         original pre-fix outputs (before/after; NOT reproducible here)
   maps/                  filename -> concentration maps (tracked; recipe inputs)
+  raw_files.csv          every timsTOF run the paper uses, with the figures it is in
   raw/                   (gitignored) large MS data — see config.yaml
 tools/matrix-matched_calcurves/   the LOD/LOQ tool (submodule, pinned)
 output/                  generated figures (gitignored), plus small tracked run inputs:
@@ -43,6 +44,7 @@ output/                  generated figures (gitignored), plus small tracked run 
   hela_load_series/      HeLa load series, ICC on/off (Supp S9): per-run ion currents
   fig2b_human_yeast/     scripts for the Fig 2A and 2B reports (human + yeast searches), 2B map
 docs/                    figure_manifest.md (panel -> script -> data -> settings),
+                         raw_files.md (raw files behind each figure, deposit status),
                          fom_provenance.md, diagnostics.md, method notes
 ```
 
@@ -95,7 +97,7 @@ Per dataset (paths relative to the Google Drive roots in `config.yaml`; `A` =
 | `main/bruker_scp_11min_hy.csv` (Fig 2A) | 11 min timsTOF SCP search output | `diann_report.tsv` § | 2 |
 | `main/bruker_scp_22min_hy.csv` (Fig 2A) | 22 min timsTOF SCP search output | `diann_report.tsv` § | 2 |
 | `main/bruker_60spd.csv` (Fig 2C) | `B/asms/60SPD`    | `diann_report_noYEAST.tsv` | 2 |
-| `main/bruker_100spd.csv` (no figure now) | `B/asms/100SPD`   | `diann_report_noYEAST.tsv` | 2 |
+| `main/bruker_100spd.csv` (S1) | `B/asms/100SPD`   | `diann_report_noYEAST.tsv` | 2 |
 | `main/bruker_60spd_pr.csv` (Fig 2C) | `B/asms/60SPD_pr` | `diann_report.pr_matrix_noYEAST.tsv` | 2 |
 | `main/bruker_ultra_hy.csv` (Fig 2B) | `250515_CalCurve_HumanYeast_Timbaux` search output | `diann_report.tsv` § | 2 |
 | `main/bruker_ultraII_hy.csv` (Fig 2B) | `B/asms/60SPD` | `diann_report.tsv` § | 2 |
