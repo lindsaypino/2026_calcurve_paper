@@ -42,7 +42,6 @@ BOTTOM = 0.32
 LEGEND_H, COUNT_H, DENS_H, STRIP_H = 0.17, 0.12, 0.45, 0.36
 ROW_H, ROW_GAP = LEGEND_H + COUNT_H + DENS_H + STRIP_H, 0.10
 AX_W = (FIG_W - LEFT - RIGHT - 2 * COL_GAP) / 3
-FIG_H = HEAD_H + BOTTOM + len(ROWS) * ROW_H + (len(ROWS) - 1) * ROW_GAP
 TICK_PT, LABEL_PT, HEAD_PT = 6, 7, 8
 LINE_W, SPINE_W = 0.9, 0.6
 X_LIM, MEDIAN_X = (-0.08, 1.32), 1.295   # room past 1 for the medians, right-aligned here
@@ -50,8 +49,8 @@ X_LIM, MEDIAN_X = (-0.08, 1.32), 1.295   # room past 1 for the medians, right-al
 
 def add_axes(fig, col, top, height, **kw):
     """Axes in column col, with the top edge `top` inches below the top of the figure."""
-    x = LEFT + col * (AX_W + COL_GAP)
-    return fig.add_axes([x / FIG_W, 1 - (top + height) / FIG_H, AX_W / FIG_W, height / FIG_H], **kw)
+    x, fig_h = LEFT + col * (AX_W + COL_GAP), fig.get_figheight()
+    return fig.add_axes([x / FIG_W, 1 - (top + height) / fig_h, AX_W / FIG_W, height / fig_h], **kw)
 
 
 def draw_boxes(ax, va, vb):
@@ -71,13 +70,13 @@ def draw_boxes(ax, va, vb):
     ax.set_yticks([])
 
 
-def main():
+def draw(rows, out):
+    """One row per (letter, (label, table), (label, table)); each table has the FOMS columns."""
     set_style()
-    cfg = load_config()
-    fig = plt.figure(figsize=(FIG_W, FIG_H))
-    for r, (letter, (la, na), (lb, nb)) in enumerate(ROWS):
-        da, db = load_fom("fig2", na, cfg), load_fom("fig2", nb, cfg)
-        last = r == len(ROWS) - 1
+    fig_h = HEAD_H + BOTTOM + len(rows) * ROW_H + (len(rows) - 1) * ROW_GAP
+    fig = plt.figure(figsize=(FIG_W, fig_h))
+    for r, (letter, (la, da), (lb, db)) in enumerate(rows):
+        last = r == len(rows) - 1
         row_top = r * (ROW_H + ROW_GAP) + (HEAD_H if r else 0)
         dens_top = row_top + LEGEND_H + COUNT_H + (0 if r else HEAD_H)
         first = None
@@ -118,7 +117,7 @@ def main():
         first.set_ylim(0, None)
 
         # letter and legend share one line above the row
-        y = 1 - (row_top + LEGEND_H / 2) / FIG_H
+        y = 1 - (row_top + LEGEND_H / 2) / fig_h
         fig.text(0.03 / FIG_W, y, letter, fontsize=HEAD_PT, fontweight="bold",
                  family=["Arial", "DejaVu Sans"],     # the theme font has no bold
                  color=PRIMARY, va="center", ha="left")
@@ -128,10 +127,15 @@ def main():
                    fontsize=LABEL_PT, frameon=False, borderaxespad=0, borderpad=0,
                    handlelength=1.2, handletextpad=0.4, columnspacing=1.2)
 
-    out = repo_path(cfg["output"], "FIG2_triptychs.png")
     fig.savefig(out, dpi=300)            # no tight bbox: it would change the 3.25 in width
     plt.close(fig)
-    print(f"wrote {out}, {FIG_W} x {FIG_H:.2f} in")
+    print(f"wrote {out}, {FIG_W} x {fig_h:.2f} in")
+
+
+def main():
+    cfg = load_config()
+    draw([(letter, *[(label, load_fom("fig2", name, cfg)) for label, name in pair])
+          for letter, *pair in ROWS], repo_path(cfg["output"], "FIG2_triptychs.png"))
 
 
 if __name__ == "__main__":

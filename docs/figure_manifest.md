@@ -13,17 +13,19 @@ All LOD/LOQ/ULOQ come from `calculate-loq.py` (`tools/matrix-matched_calcurves`,
 | SCP 11 min | timsTOF SCP, 11 min, 75 ms | DIA-NN `diann_report`, human + yeast, unfiltered | 2 | `main/bruker_scp_11min_hy.csv` |
 | SCP 22 min | timsTOF SCP, 22 min, 75 ms | DIA-NN `diann_report`, human + yeast, unfiltered | 2 | `main/bruker_scp_22min_hy.csv` |
 | Bruker 60SPD | Ultra II, 60 SPD | DIA-NN `diann_report` (quantms) | 2 | `main/bruker_60spd.csv` |
-| Bruker 100SPD (no figure now) | Ultra II, 100 SPD | DIA-NN `diann_report` (quantms) | 2 | `main/bruker_100spd.csv` |
+| Bruker 100SPD (S1 and S2 only) | Ultra II, 100 SPD | DIA-NN `diann_report` (quantms) | 2 | `main/bruker_100spd.csv` |
 | Bruker 60SPD_pr | Ultra II, 60 SPD | DIA-NN `pr_matrix` (normalized) | 2 | `main/bruker_60spd_pr.csv` |
 | Bruker Ultra | timsTOF Ultra (Timbaux), 60 SPD | DIA-NN `diann_report`, human + yeast, unfiltered | 2 | `main/bruker_ultra_hy.csv` |
 | Bruker Ultra II | timsTOF Ultra II (Desnaux), 60 SPD | DIA-NN `diann_report`, human + yeast, unfiltered | 2 | `main/bruker_ultraII_hy.csv` |
 | Bruker Ultra II, old search (S7 only) | same runs | per-level human-only `CURVES_pep`, levels A–K | 2 | `main/bruker_ultraII.csv` |
+| Ultra 50 ms, no level N (S11) | timsTOF Ultra, 22 min, 100 ng, 50 ms | DIA-NN `diann_report`, human only, 13 levels | 2 | `main/bruker_ultra_50ms_noN.csv` |
+| Ultra 75 ms, no level N (S11) | timsTOF Ultra, 22 min, 100 ng, 75 ms | DIA-NN `diann_report`, human only, 13 levels | 2 | `main/bruker_ultra_75ms_noN.csv` |
 | SIS peptide response | timsTOF Ultra, 17 min, 5-pt 3-fold | Skyline `Peptide Total Area Fragment` | **0** (never reaches noise) | `output/sis_run/fom_mnp0_msp2.csv` (heavy-only); no ULOQ — see [`diagnostics.md`](diagnostics.md) + the good/bad/ugly supplement |
 
 `supp_mnp0/` = same DIA-NN datasets re-run at `min_noise_points=0`; `legacy_mnp2/`
 = the original pre-fix outputs (default mnp=2) for the before/after supplement.
 
-**Fig 2 plots `fig2/`, not `main/`.** `src/drop_shared_sequences.py` takes the six `main/` sets and
+**Fig 2 and S11 plot `fig2/`, not `main/`.** `src/drop_shared_sequences.py` takes their eight `main/` sets and
 removes human precursors whose sequence also occurs in a yeast protein (I = L), and contaminants.
 
 **Fig 2A has new data since 2026-12-29.** It was Ultra II at 60 vs 100 SPD, which also differed in
@@ -34,6 +36,8 @@ dilution levels; see [`lod_missingness_note.md`](lod_missingness_note.md). `CURV
 used only by the linear ULOQ examples (S7).
 
 ## Panels
+
+The raw files behind each figure, and their deposit status, are in [`raw_files.md`](raw_files.md).
 
 Supplement numbers follow the legends in the manuscript draft (2026-12-29).
 
@@ -53,6 +57,7 @@ Supplement numbers follow the legends in the manuscript draft (2026-12-29).
 | Supp S6 LOQ readout | `figures/supp_loq_readout.py` | simulation only (ground truth known) | no |
 | Supp S7 ULOQ examples (linear) | `figures/fig_uloq_examples_linear.py` | Exploris/IL15 `.elib` + Ultra II `CURVES_pep` | yes |
 | Supp S9 HeLa load series, ICC on/off | `figures/supp_hela_load.py` | `output/hela_load_series/hela_load_ultraII.csv` (per-run TICs from `analysis.tdf`) | no |
+| Supp S11 accumulation time, 50 vs 75 ms | `figures/supp_accumulation_time.py` (drawing code from `fig02_triptychs.py`) | `fig2/bruker_ultra_{50,75}ms_noN.csv` | no |
 | *diag:* SIS curves | `figures/diag_sis_curves.py` | SIS Skyline export + `.sky` | yes |
 
 ## Provenance notes
@@ -66,6 +71,9 @@ Supplement numbers follow the legends in the manuscript draft (2026-12-29).
   human LOD, LOQ and ULOQ are identical for all 73,167 plotted precursors. 2C removes yeast
   before the fit and 2B after it.
 - **The 2C `pr_matrix` side has only 10 finite ULOQs**, so its ULOQ curve and box say little.
+- **S11 leaves out the pure-yeast level (N)** in both curves, because the N runs of the 75 ms series
+  were acquired with the 50 ms method. It compares the same precursors at both settings. See
+  [`fom_provenance.md`](fom_provenance.md).
 - ULOQ counts are `min_noise_points`-independent (ULOQ derives from the trilinear
   fit, not the noise-point logic). They are **not** `min_saturation_points`-independent,
   and that sensitivity has not been swept for these datasets — see
