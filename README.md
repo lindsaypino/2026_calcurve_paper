@@ -24,7 +24,7 @@ src/                     shared code
   style.py               vizta 'talk' theme + talusbio palette (the ONE style source)
   fom_io.py              load figures-of-merit CSVs + config
   prep_curves_pep.py     reshape the Bruker separate-search CURVES_pep files
-  drop_shared_sequences.py   human-only figures of merit for Fig 2, S1-S3 and S11
+  drop_shared_sequences.py   human-only figures of merit for Fig 2, S1, S2 and S11
 figures/                 one script per panel (import src)
 data/
   figuresofmerit/        LOD/LOQ/ULOQ outputs — GITIGNORED (manuscript supplemental
@@ -35,7 +35,6 @@ data/
     supp_mnp0/           DIA-NN datasets re-run at min_noise_points=0
     supp_mnp0_human/     the same, without shared peptides (S1, S2)
     legacy_mnp2/         original pre-fix outputs (NOT reproducible here)
-    legacy_mnp2_human/   its Ultra set, without shared peptides (S3)
   maps/                  filename -> concentration maps (tracked; recipe inputs)
   raw_files.csv          every timsTOF run the paper uses, with the figures it is in
   raw/                   (gitignored) large MS data — see config.yaml
@@ -65,7 +64,7 @@ Figures read `data/figuresofmerit/` (gitignored). First populate it — drop in 
 manuscript supplemental FOM tables, or regenerate from raw data (see below):
 
 ```bash
-python -m src.drop_shared_sequences   # once: makes fig2/ and the two *_human/ folders (needs the search FASTA)
+python -m src.drop_shared_sequences   # once: makes fig2/ and supp_mnp0_human/ (needs the search FASTA)
 python run_all.py             # panels that need no raw MS data (FOM CSVs, simulations, S8, S9, S11)
 python run_all.py --with-raw  # also the example-curve / RT-m/z-abundance figures (need raw MS data)
 ```
@@ -117,9 +116,9 @@ levels with no reported human precursor never reach the tool. See
 [`docs/lod_missingness_note.md`](docs/lod_missingness_note.md); do not use it for new
 datasets.
 
-- **Fig 2, S1, S2, S3 and S11 read filtered sets**, in `fig2/`, `supp_mnp0_human/` and
-  `legacy_mnp2_human/`. `src/drop_shared_sequences.py` makes them: it removes human precursors
-  whose sequence also occurs in a yeast protein (I = L), and contaminants.
+- **Fig 2, S1, S2 and S11 read filtered sets**, in `fig2/` and `supp_mnp0_human/`.
+  `src/drop_shared_sequences.py` makes them: it removes human precursors whose sequence also
+  occurs in a yeast protein (I = L), and contaminants. S3 is not filtered.
 - **Ultra vs Ultra II** are method-matched (60 SPD, 100 ng, 250310); the instrument
   identity is only the nickname — **Timbaux = Ultra**, **Desnaux = Ultra II**.
 - `legacy_mnp2/` (S3) is from the ORIGINAL pre-fix tool;

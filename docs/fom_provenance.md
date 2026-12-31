@@ -85,7 +85,7 @@ dataset**. Same filename stem, two different experiments.
 
 ## Fig 2 inputs: `fig2/` (made 2026-12-29)
 
-`python -m src.drop_shared_sequences` reads the six `main/` sets of Fig 2 (and those of S1 to S3 and S11,
+`python -m src.drop_shared_sequences` reads the six `main/` sets of Fig 2 (and those of S1, S2 and S11,
 below) and writes the same rows, minus the
 removed precursors, to `data/figuresofmerit/fig2/`. No limit is recalculated. It removes:
 
@@ -116,9 +116,9 @@ Precursors with a finite value after the filter, and the median as fraction huma
 | `bruker_60spd` | 57,382 (0.0290) | 49,153 (0.1164) | 16,401 (0.2881) |
 | `bruker_60spd_pr` | 65,238 (0.6762) | 46,221 (0.8153) | 10 (0.1218) |
 
-## S1 to S3 inputs (filtered 2026-12-31)
+## S1 and S2 inputs (filtered 2026-12-31)
 
-The same script and rules, so S1 to S3 now leave out the same peptides as Fig 2. The unfiltered
+The same script and rules, so S1 and S2 now leave out the same peptides as Fig 2. The unfiltered
 tables are unchanged. An independent plain-substring search found no shared peptide and no
 contaminant in any filtered table.
 
@@ -130,17 +130,14 @@ contaminant in any filtered table.
 | `supp_mnp0_human/bruker_ultra` | S1, S2 | 42,882 | 3 | 249 | 42,630 | 41,637 (0.0330) | 37,422 (0.1046) |
 | `supp_mnp0_human/bruker_60spd` | S1, S2 | 73,465 | 3 | 295 | 73,167 | 70,995 (0.0137) | 61,050 (0.0788) |
 | `supp_mnp0_human/bruker_100spd` | S1, S2 | 62,269 | 2 | 258 | 62,009 | 59,857 (0.0231) | 45,049 (0.1260) |
-| `legacy_mnp2_human/bruker_ultra` | S3 | 40,437 | 3 | 241 | 40,193 | 8,922 (0.1530) | 8,437 (0.2015) |
 
 With `min_noise_points = 0`, 25,714 of the 31,031 precursors with no finite LOD at the default get one
 (83%; 25,836 of 31,297 before the filter). All of them are set to 0.001, the lowest nonzero level.
 
 - **S1 Ultra at `min_noise_points = 2`** is a separate fit of the same runs as `supp_mnp0/bruker_ultra`.
   The precursors, slopes and noise intercepts are identical in the two tables.
-- **S3 still uses the original tool** (`60d3a9b`), which gave far fewer finite LOQs. Its script also
-  matches precursors to the report by name, and the tool removes ":" from names, so the 1,362 modified
-  precursors with a finite LOQ are not drawn. The Spearman coefficients are 0.24 (RT), 0.17 (m/z) and
-  -0.70 (abundance), before and after the filter.
+- **S3 is not filtered.** Its data (`legacy_mnp2/bruker_ultra`) still include the shared peptides:
+  241 of 40,437 rows, and 83 of the 8,520 with a finite LOQ.
 
 ## S11 inputs: timsTOF Ultra at 50 and 75 ms (made 2026-12-31)
 

@@ -1,4 +1,4 @@
-"""Make the human-only figures of merit that Fig 2 and Supp S1, S2, S3 and S11 plot.
+"""Make the human-only figures of merit that Fig 2 and Supp S1, S2 and S11 plot.
 
 Two groups of precursors are removed, after the fit, by peptide sequence:
 
@@ -12,7 +12,6 @@ searches (`search_fasta` in config.yaml).
 usage: python -m src.drop_shared_sequences
     main/*.csv         -> fig2/*.csv               (the sets in FIG2, S11 and S1_MNP2)
     supp_mnp0/*.csv    -> supp_mnp0_human/*.csv    (S1 and S2)
-    legacy_mnp2/*.csv  -> legacy_mnp2_human/*.csv  (S3)
 """
 import os
 import re
@@ -29,8 +28,7 @@ S11 = ["bruker_ultra_50ms_noN", "bruker_ultra_75ms_noN"]
 S1_MNP2 = ["bruker_ultra_50ms_hy", "bruker_100spd"]
 # (input group, output group, sets), group names as in config.yaml
 TABLES = [("main", "fig2", FIG2 + S11 + S1_MNP2),
-          ("mnp0", "mnp0_human", ["bruker_ultra", "bruker_60spd", "bruker_100spd"]),
-          ("legacy", "legacy_human", ["bruker_ultra"])]
+          ("mnp0", "mnp0_human", ["bruker_ultra", "bruker_60spd", "bruker_100spd"])]
 K = 7  # seed length; DIA-NN reports no shorter peptide
 
 
@@ -87,11 +85,9 @@ def main():
         shared = seqs[src, dst, n].isin(in_yeast) & ~contaminant
         kept = d[~contaminant & ~shared]
         kept.to_csv(os.path.join(out_dir, f"{n}.csv"), index=False, lineterminator="\n")
-        # legacy_mnp2 is from the original tool, which wrote no n_curvepoints and no ULOQ
-        levels = sorted(kept.n_curvepoints.unique().tolist()) if "n_curvepoints" in kept else "not recorded"
         print(f"{src}/{n}: {len(d)} rows, {contaminant.sum()} contaminant, {shared.sum()} shared, "
-              f"{len(kept)} kept; n_curvepoints {levels}")
-        for fom in [c for c in ("LOD", "LOQ", "ULOQ") if c in kept]:
+              f"{len(kept)} kept; n_curvepoints {sorted(kept.n_curvepoints.unique().tolist())}")
+        for fom in ("LOD", "LOQ", "ULOQ"):
             a, b = pd.Series(finite(d[fom])), pd.Series(finite(kept[fom]))
             print(f"    {fom:4} finite {len(a)} -> {len(b)}, median {a.median():.4f} -> {b.median():.4f}")
 

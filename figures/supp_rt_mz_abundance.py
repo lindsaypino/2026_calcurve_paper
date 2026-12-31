@@ -1,8 +1,7 @@
 """Supplement (formerly Fig 3) - general trends: LOQ vs RT, m/z, and undiluted-A abundance for the Ultra
 DIA-NN calcurve. Plain seaborn whitegrid / black-scatter style with a Spearman rho
-(deliberately NOT the vizta theme). LOQ from the asms/ultra default-mnp2 FOM (legacy_mnp2),
-without peptides shared with yeast and contaminants (legacy_mnp2_human/bruker_ultra.csv).
-NEEDS RAW DATA: the ultra diann_report (config raw).
+(deliberately NOT the vizta theme). LOQ from the asms/ultra default-mnp2 FOM (stored
+as legacy_mnp2/bruker_ultra.csv). NEEDS RAW DATA: the ultra diann_report (config raw).
 """
 import os
 import re
@@ -19,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from src.fom_io import load_config, load_fom, raw, repo_path
 
 cfg = load_config()
-fom_df = load_fom("legacy_human", "bruker_ultra", cfg)
+fom_df = load_fom("legacy", "bruker_ultra", cfg)
 
 # read only the columns needed (keeps the ~560MB report manageable)
 df = pd.read_csv(raw("ultra_diann_report", cfg), sep="\t",

@@ -26,9 +26,9 @@ All LOD/LOQ/ULOQ come from `calculate-loq.py` (`tools/matrix-matched_calcurves`,
 `supp_mnp0/` = same DIA-NN datasets re-run at `min_noise_points=0`; `legacy_mnp2/`
 = the original pre-fix outputs (default mnp=2); only its Ultra set is plotted (S3).
 
-**Fig 2, S1, S2, S3 and S11 plot filtered sets.** `src/drop_shared_sequences.py` removes human precursors
-whose sequence also occurs in a yeast protein (I = L), and contaminants: `main/` -> `fig2/`,
-`supp_mnp0/` -> `supp_mnp0_human/`, `legacy_mnp2/` -> `legacy_mnp2_human/`. S1 to S3 use them since 2026-12-31.
+**Fig 2, S1, S2 and S11 plot filtered sets.** `src/drop_shared_sequences.py` removes human precursors
+whose sequence also occurs in a yeast protein (I = L), and contaminants: `main/` -> `fig2/` and
+`supp_mnp0/` -> `supp_mnp0_human/`. S1 and S2 use them since 2026-12-31. S3 still includes the shared peptides.
 
 **Fig 2A has new data since 2026-12-29.** It was Ultra II at 60 vs 100 SPD, which also differed in
 accumulation time (75 vs 50 ms). It is now the timsTOF SCP at 11 vs 22 min.
@@ -52,7 +52,7 @@ Supplement numbers follow the legends in the manuscript draft (2026-12-29).
 | Fig 2C software | `figures/fig02_triptychs.py` | `fig2/bruker_60spd{,_pr}.csv` | no |
 | Supp S1 `min_noise_points` 2 vs 0 | `figures/supp_before_after.py` | `fig2/bruker_{ultra_50ms_hy,60spd,100spd}.csv` + `supp_mnp0_human/` | no |
 | Supp S2 tiers | `figures/supp_tiers.py` | `supp_mnp0_human/` | no |
-| Supp S3 RT/mz/abund (formerly Fig 3) | `figures/supp_rt_mz_abundance.py` | `legacy_mnp2_human/bruker_ultra.csv` + ultra `diann_report` | yes |
+| Supp S3 RT/mz/abund (formerly Fig 3) | `figures/supp_rt_mz_abundance.py` | `legacy_mnp2/bruker_ultra.csv` + ultra `diann_report` | yes |
 | Supp S8 SIS examples (no ULOQ claim; script draws the earlier version) | `figures/supp_sis_examples.py` | `output/sis_run/sis_melted.csv` + `fom_mnp0_msp2.csv`; refits peptides | no |
 | Supp S4 bootstrap calibration | `figures/supp_bootstrap_calibration.py` | simulation only (ground truth known) | no |
 | Supp S5 curve spacing | `figures/supp_curve_spacing.py` | simulation + submodule `data/one_protein.csv` | no |
