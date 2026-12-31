@@ -18,6 +18,7 @@ FOM_ONLY = [
     "figures/supp_tiers.py",
     "figures/supp_sis_examples.py",
     "figures/supp_hela_load.py",
+    "figures/supp_accumulation_time.py",
     # simulation-based methods supplements; slow on first run, then cached
     "figures/supp_bootstrap_calibration.py",
     "figures/supp_curve_spacing.py",

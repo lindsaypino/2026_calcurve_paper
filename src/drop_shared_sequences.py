@@ -1,4 +1,4 @@
-"""Make the human-only figures of merit that Fig 2 plots.
+"""Make the human-only figures of merit that Fig 2 and Supp S11 plot.
 
 Two groups of precursors are removed, after the fit, by peptide sequence:
 
@@ -9,7 +9,7 @@ I and L count as the same residue, because MS cannot tell them apart. A sequence
 anywhere in a protein, whether or not the ends are tryptic. The FASTA is the one used for the
 searches (`search_fasta` in config.yaml).
 
-usage: python -m src.drop_shared_sequences     main/*.csv -> fig2/*.csv, for the sets in FIG2
+usage: python -m src.drop_shared_sequences     main/*.csv -> fig2/*.csv, for the sets in FIG2 and S11
 """
 import os
 import re
@@ -21,6 +21,7 @@ from src.fom_io import finite, load_config, load_fom, repo_path
 # every input is already without yeast precursors (removed before the fit, or by split_species.py)
 FIG2 = ["bruker_scp_11min_hy", "bruker_scp_22min_hy", "bruker_ultra_hy", "bruker_ultraII_hy",
         "bruker_60spd", "bruker_60spd_pr"]
+S11 = ["bruker_ultra_50ms_noN", "bruker_ultra_75ms_noN"]
 K = 7  # seed length; DIA-NN reports no shorter peptide
 
 
@@ -65,7 +66,7 @@ def main():
     human = [p for p in proteins if p[0].endswith("_HUMAN")]
     yeast = [p for p in proteins if p[0].endswith("_YEAST")]
     print(f"FASTA: {len(proteins)} proteins, {len(human)} human, {len(yeast)} yeast")
-    data = {n: load_fom("main", n, cfg) for n in FIG2}
+    data = {n: load_fom("main", n, cfg) for n in FIG2 + S11}
     seqs = {n: d.peptide.map(sequence) for n, d in data.items()}
     peptides = set().union(*seqs.values())
     in_human, in_yeast = found_in(peptides, human), found_in(peptides, yeast)
