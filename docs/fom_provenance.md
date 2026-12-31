@@ -39,6 +39,7 @@ the panels must use.
 | `main/il15_prm.csv` | `A/IL15_IL2_stimulated_CD8_Curves/50perCycle_Quant.elib.peptides.txt` | `data/maps/il15_filenamemap.csv` | **0** | `6a017bb` | regenerated 2026-09-22 (interpolated readout) |
 | `main/bruker_scp_11min_hy.csv` | timsTOF SCP 11 min search, `diann_report.tsv` § | `data/maps/bruker_scp_11min_map.csv` | 2 | `44e1765` | made 2026-12-29 (Fig 2A) |
 | `main/bruker_scp_22min_hy.csv` | timsTOF SCP 22 min search, `diann_report.tsv` § | `data/maps/bruker_scp_22min_map.csv` | 2 | `44e1765` | made 2026-12-29 (Fig 2A) |
+| `main/bruker_ultra_50ms_hy.csv` | timsTOF Ultra 50 ms search, `diann_report.tsv` § | `data/maps/bruker_ultra_50ms_noN_map.csv` plus the three level N runs at 0 | 2 | `44e1765` | made 2026-12-29 (S1) |
 | `main/bruker_60spd.csv` | `B/asms/60SPD/diann_report_noYEAST.tsv` | `data/maps/bruker_60spd_map.csv` | 2 | `44e1765` | regenerated 2026-09-29 (gate) |
 | `main/bruker_100spd.csv` | `B/asms/100SPD/diann_report_noYEAST.tsv` | `data/maps/bruker_100spd_map.csv` | 2 | `44e1765` | regenerated 2026-09-29 (gate) |
 | `main/bruker_60spd_pr.csv` | `B/asms/60SPD_pr/diann_report.pr_matrix_noYEAST.tsv` | `data/maps/bruker_60spd_pr_map.csv` | 2 | `44e1765` | regenerated 2026-09-29 (gate) |
@@ -84,7 +85,8 @@ dataset**. Same filename stem, two different experiments.
 
 ## Fig 2 inputs: `fig2/` (made 2026-12-29)
 
-`python -m src.drop_shared_sequences` reads six `main/` sets and writes the same rows, minus the
+`python -m src.drop_shared_sequences` reads the six `main/` sets of Fig 2 (and those of S1 to S3 and S11,
+below) and writes the same rows, minus the
 removed precursors, to `data/figuresofmerit/fig2/`. No limit is recalculated. It removes:
 
 - **shared:** the sequence also occurs in a yeast protein, with I and L counted as the same.
@@ -113,6 +115,32 @@ Precursors with a finite value after the filter, and the median as fraction huma
 | `bruker_ultraII_hy` | 57,382 (0.0290) | 49,153 (0.1164) | 16,401 (0.2881) |
 | `bruker_60spd` | 57,382 (0.0290) | 49,153 (0.1164) | 16,401 (0.2881) |
 | `bruker_60spd_pr` | 65,238 (0.6762) | 46,221 (0.8153) | 10 (0.1218) |
+
+## S1 to S3 inputs (filtered 2026-12-31)
+
+The same script and rules, so S1 to S3 now leave out the same peptides as Fig 2. The unfiltered
+tables are unchanged. An independent plain-substring search found no shared peptide and no
+contaminant in any filtered table.
+
+| filtered set | figure | rows | contaminant | shared | kept | finite LOD (median) | finite LOQ (median) |
+|---|---|---|---|---|---|---|---|
+| `fig2/bruker_ultra_50ms_hy` | S1 | 42,882 | 3 | 249 | 42,630 | 38,512 (0.0386) | 34,540 (0.1152) |
+| `fig2/bruker_60spd` | S1, 2C | 73,465 | 3 | 295 | 73,167 | 57,382 (0.0290) | 49,153 (0.1164) |
+| `fig2/bruker_100spd` | S1 | 62,269 | 2 | 258 | 62,009 | 50,881 (0.0360) | 37,778 (0.1343) |
+| `supp_mnp0_human/bruker_ultra` | S1, S2 | 42,882 | 3 | 249 | 42,630 | 41,637 (0.0330) | 37,422 (0.1046) |
+| `supp_mnp0_human/bruker_60spd` | S1, S2 | 73,465 | 3 | 295 | 73,167 | 70,995 (0.0137) | 61,050 (0.0788) |
+| `supp_mnp0_human/bruker_100spd` | S1, S2 | 62,269 | 2 | 258 | 62,009 | 59,857 (0.0231) | 45,049 (0.1260) |
+| `legacy_mnp2_human/bruker_ultra` | S3 | 40,437 | 3 | 241 | 40,193 | 8,922 (0.1530) | 8,437 (0.2015) |
+
+With `min_noise_points = 0`, 25,714 of the 31,031 precursors with no finite LOD at the default get one
+(83%; 25,836 of 31,297 before the filter). All of them are set to 0.001, the lowest nonzero level.
+
+- **S1 Ultra at `min_noise_points = 2`** is a separate fit of the same runs as `supp_mnp0/bruker_ultra`.
+  The precursors, slopes and noise intercepts are identical in the two tables.
+- **S3 still uses the original tool** (`60d3a9b`), which gave far fewer finite LOQs. Its script also
+  matches precursors to the report by name, and the tool removes ":" from names, so the 1,362 modified
+  precursors with a finite LOQ are not drawn. The Spearman coefficients are 0.24 (RT), 0.17 (m/z) and
+  -0.70 (abundance), before and after the filter.
 
 ## S11 inputs: timsTOF Ultra at 50 and 75 ms (made 2026-12-31)
 
@@ -166,6 +194,7 @@ files have no `notes` column.
 | `main/il15_prm` | 539 | 61 | 478 | 0 | 0 |
 | `main/bruker_60spd` | 73,465 | 58,936 | 8,249 | 4,984 | 1,296 |
 | `main/bruker_100spd` | 62,269 | 45,180 | 13,121 | 2,605 | 1,363 |
+| `main/bruker_ultra_50ms_hy` (2026-12-29) | 42,882 | 38,058 | 3,993 | 316 | 515 |
 | `main/bruker_60spd_pr` | 66,688 | 47,025 | 19,104 | 163 | 396 |
 | `main/bruker_ultra` | 54,805 | 33,089 | 1,219 | 289 | 20,208 |
 | `main/bruker_ultraII` | 74,330 | 46,622 | 2,247 | 54 | 25,407 |

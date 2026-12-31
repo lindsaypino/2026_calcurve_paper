@@ -36,7 +36,10 @@ fom:
   main:   "data/figuresofmerit/main"
   mnp0:   "data/figuresofmerit/supp_mnp0"
   legacy: "data/figuresofmerit/legacy_mnp2"
-  fig2:   "data/figuresofmerit/fig2"         # made by src/drop_shared_sequences.py
+  # made by src/drop_shared_sequences.py: no peptides shared with yeast, no contaminants
+  fig2:         "data/figuresofmerit/fig2"
+  mnp0_human:   "data/figuresofmerit/supp_mnp0_human"
+  legacy_human: "data/figuresofmerit/legacy_mnp2_human"
 maps:   "data/maps"
 output: "output"
 

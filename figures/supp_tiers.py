@@ -1,7 +1,7 @@
 """Supplement - under min_noise_points=0, split LOD/LOQ into two tiers per DIA-NN
 dataset: resolved noise floor (stndev_noise finite) vs detection-floored (stndev_noise
 NaN; LOD pinned to the peptide's lowest detected dilution -> the 'lumps'). Runs from
-committed FOM (supp_mnp0)."""
+FOM (supp_mnp0_human: no peptides shared with yeast, no contaminants)."""
 import os
 import sys
 import numpy as np
@@ -29,7 +29,7 @@ def tiers(d, fom):
 
 fig, axes = plt.subplots(2, 3, figsize=(15, 8), sharex=True)
 for j, (name, nice) in enumerate(DS):
-    d = load_fom("mnp0", f"bruker_{name}", cfg)
+    d = load_fom("mnp0_human", f"bruker_{name}", cfg)
     for i, fom in enumerate(["LOD", "LOQ"]):
         ax = axes[i, j]
         res, det = tiers(d, fom)
