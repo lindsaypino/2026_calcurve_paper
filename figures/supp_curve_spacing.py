@@ -336,8 +336,6 @@ ax.set_title("H  ...and where the CV is read decides how many resolve at all",
 ax.legend(loc="upper right", fontsize=11.5, frameon=False)
 ax.grid(True, alpha=0.3, axis="y")
 
-fig.suptitle("Supplementary Figure - dilution spacing, not the bootstrap, sets what "
-             "the curve can measure", fontsize=18, y=0.995)
 out = repo_path(cfg["output"], "SUPP_curve_spacing")
 fig.savefig(out + ".png", dpi=300, bbox_inches="tight")
 fig.savefig(out + ".pdf", bbox_inches="tight")

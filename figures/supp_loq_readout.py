@@ -323,8 +323,6 @@ ax.grid(True, alpha=0.3, axis="y")
 ax.annotate("log spacing lowers this too", xy=(0.5, 0.90), xycoords="axes fraction",
             ha="center", fontsize=11, color="0.35")
 
-fig.suptitle("Supplementary Figure - the LOQ readout: grid spacing and the crossing rule",
-             fontsize=18, y=0.975)
 out = repo_path(cfg["output"], "SUPP_loq_readout")
 fig.savefig(out + ".png", dpi=300, bbox_inches="tight")
 fig.savefig(out + ".pdf", bbox_inches="tight")

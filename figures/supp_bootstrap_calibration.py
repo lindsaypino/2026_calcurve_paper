@@ -233,8 +233,6 @@ ax.annotate(f"across replicate experiments the IQR is\n"
             f"{min(iqrs) / TRUE_LOQ:.0%}-{max(iqrs) / TRUE_LOQ:.0%} of the true LOQ itself",
             xy=(0.03, 0.90), xycoords="axes fraction", fontsize=12.5, color="0.3")
 
-fig.suptitle("Supplementary Figure - the bootstrap scheme is not what limits the LOQ",
-             fontsize=18, y=0.99)
 out = repo_path(cfg["output"], "SUPP_bootstrap_calibration")
 fig.savefig(out + ".png", dpi=300, bbox_inches="tight")
 fig.savefig(out + ".pdf", bbox_inches="tight")
