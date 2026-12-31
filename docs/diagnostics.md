@@ -100,15 +100,16 @@ accepted set the tool actually produced.
 
 ## Open — worth a second look across the other figures
 
-- [ ] **Audit `n_sat` behind the paper's existing ULOQ calls.** Fig 2's triptychs and
-      Fig 1B's distributions plot ULOQ from `main/*.csv`, and
-      `fig_uloq_examples_linear.py` picks example ULOQ peptides. None of those have been
-      checked for how many distinct plateau points support each ULOQ. The risk is much
-      lower than for the SIS curve — the Bruker A–N curves have 14 points, Exploris 15,
-      IL15 9, so `n_sat` has real headroom (2–7) rather than the single viable value a
-      5-point curve allows — but it is *untested*, and an example peptide resting on a
-      2-point plateau would be a weak choice to feature.
-      Needs a machine that has `data/figuresofmerit/` (gitignored) and the raw inputs.
+- **Audit `n_sat` behind the paper's existing ULOQ calls**
+  ([#15](https://github.com/lindsaypino/2026_calcurve_paper/issues/15)). Fig 2's triptychs and
+  Fig 1B's distributions plot ULOQ from `main/*.csv`, and
+  `fig_uloq_examples_linear.py` picks example ULOQ peptides. None of those have been
+  checked for how many distinct plateau points support each ULOQ. The risk is much
+  lower than for the SIS curve — the Bruker A–N curves have 14 points, Exploris 15,
+  IL15 9, so `n_sat` has real headroom (2–7) rather than the single viable value a
+  5-point curve allows — but it is *untested*, and an example peptide resting on a
+  2-point plateau would be a weak choice to feature.
+  Needs a machine that has `data/figuresofmerit/` (gitignored) and the raw inputs.
 - [ ] **The manifest's claim that "ULOQ counts are `min_noise_points`-independent" is
       right but incomplete** — they are emphatically *not*
       `min_saturation_points`-independent, and that sensitivity has never been swept for

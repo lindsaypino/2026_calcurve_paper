@@ -13,7 +13,7 @@ per CSV, the exact input, concentration map, `min_noise_points`, and producing c
 `legacy_mnp2/` stays frozen at the original pre-fix tool by design (before/after
 supplement).
 
-> **What's left to do:** see [`docs/TODO.md`](docs/TODO.md).
+> **What's left to do:** see the [open issues](https://github.com/lindsaypino/2026_calcurve_paper/issues).
 
 ## Layout
 
@@ -43,7 +43,7 @@ output/                  generated figures (gitignored), plus small tracked run 
   hela_load_series/      HeLa load series, ICC on/off (Supp S9): per-run ion currents
   fig2b_human_yeast/     scripts for the Fig 2A and 2B reports (human + yeast searches), 2B map
 docs/                    figure_manifest.md (panel -> script -> data -> settings),
-                         TODO.md, fom_provenance.md, diagnostics.md, method notes
+                         fom_provenance.md, diagnostics.md, method notes
 ```
 
 ## Setup
