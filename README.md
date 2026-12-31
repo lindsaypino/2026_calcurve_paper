@@ -25,14 +25,14 @@ src/                     shared code
   style.py               vizta 'talk' theme + talusbio palette (the ONE style source)
   fom_io.py              load figures-of-merit CSVs + config
   prep_curves_pep.py     reshape the Bruker separate-search CURVES_pep files
-  drop_shared_sequences.py   human-only figures of merit for Fig 2 (main/ -> fig2/)
+  drop_shared_sequences.py   human-only figures of merit for Fig 2 and S11 (main/ -> fig2/)
 figures/                 one script per panel (import src)
 data/
   figuresofmerit/        LOD/LOQ/ULOQ outputs — GITIGNORED (manuscript supplemental
                          tables); reproduce locally (see "Regenerating the
                          figures-of-merit" below)
     main/                mnp=2 (Exploris mnp=2, IL15 mnp=0) — the paper's main panels
-    fig2/                main/ sets without peptides that human and yeast share (Fig 2)
+    fig2/                main/ sets without peptides that human and yeast share (Fig 2, S11)
     supp_mnp0/           DIA-NN datasets re-run at min_noise_points=0 (supplement)
     legacy_mnp2/         original pre-fix outputs (before/after; NOT reproducible here)
   maps/                  filename -> concentration maps (tracked; recipe inputs)
@@ -65,7 +65,7 @@ manuscript supplemental FOM tables, or regenerate from raw data (see below):
 
 ```bash
 python -m src.drop_shared_sequences   # once: makes fig2/ from main/ (needs the search FASTA)
-python run_all.py             # panels that need no raw MS data (FOM CSVs, simulations, S8, S9)
+python run_all.py             # panels that need no raw MS data (FOM CSVs, simulations, S8, S9, S11)
 python run_all.py --with-raw  # also the example-curve / RT-m/z-abundance figures (need raw MS data)
 ```
 
@@ -101,6 +101,7 @@ Per dataset (paths relative to the Google Drive roots in `config.yaml`; `A` =
 | `main/bruker_60spd_pr.csv` (Fig 2C) | `B/asms/60SPD_pr` | `diann_report.pr_matrix_noYEAST.tsv` | 2 |
 | `main/bruker_ultra_hy.csv` (Fig 2B) | `250515_CalCurve_HumanYeast_Timbaux` search output | `diann_report.tsv` § | 2 |
 | `main/bruker_ultraII_hy.csv` (Fig 2B) | `B/asms/60SPD` | `diann_report.tsv` § | 2 |
+| `main/bruker_ultra_{50,75}ms_noN.csv` (S11) | 50 and 75 ms timsTOF Ultra search output | `diann_report.tsv`, human precursors, without level N | 2 |
 | `main/bruker_ultraII.csv` (S7 only) | `B/250320_Desnaux_UltraII_HumanYeast_22min` | `UltraII_60spd_100ng_CURVES_pep.tsv` † | 2 |
 | `supp_mnp0/bruker_{60,100}spd.csv` | `B/asms/{60,100}SPD` | `diann_report_noYEAST.tsv` | **0** |
 
@@ -114,8 +115,8 @@ levels with no reported human precursor never reach the tool. See
 [`docs/lod_missingness_note.md`](docs/lod_missingness_note.md); do not use it for new
 datasets.
 
-- **Fig 2 reads `fig2/`, not `main/`.** `src/drop_shared_sequences.py` removes human precursors
-  whose sequence also occurs in a yeast protein (I = L), and contaminants, from all six sets.
+- **Fig 2 and S11 read `fig2/`, not `main/`.** `src/drop_shared_sequences.py` removes human precursors
+  whose sequence also occurs in a yeast protein (I = L), and contaminants, from all eight sets.
 - **Ultra vs Ultra II** are method-matched (60 SPD, 100 ng, 250310); the instrument
   identity is only the nickname — **Timbaux = Ultra**, **Desnaux = Ultra II**.
 - `legacy_mnp2/` (the before/after "before") is from the ORIGINAL pre-fix tool;
