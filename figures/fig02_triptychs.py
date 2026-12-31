@@ -11,7 +11,8 @@ protein. Make them first with `python -m src.drop_shared_sequences`.
 Single-column width, panels stacked. Each panel has the three FOM densities side by side and,
 under each density on the same x axis, one horizontal box plot per condition. Whiskers are the
 usual 1.5 x IQR; fliers are hidden because n is in the thousands and would swamp the boxes.
-The median of each condition is printed at the right edge, level with its box.
+The median of each condition is printed at the right edge, level with its box, and the number of
+precursors with a finite value, in legend order, above each density.
 """
 import os
 import sys
@@ -38,8 +39,8 @@ FIG_W = 3.25
 LEFT, RIGHT, COL_GAP = 0.33, 0.04, 0.07
 HEAD_H = 0.14                         # LOD / LOQ / ULOQ headings, above A only
 BOTTOM = 0.32
-LEGEND_H, DENS_H, STRIP_H = 0.17, 0.45, 0.36
-ROW_H, ROW_GAP = LEGEND_H + DENS_H + STRIP_H, 0.10
+LEGEND_H, COUNT_H, DENS_H, STRIP_H = 0.17, 0.12, 0.45, 0.36
+ROW_H, ROW_GAP = LEGEND_H + COUNT_H + DENS_H + STRIP_H, 0.10
 AX_W = (FIG_W - LEFT - RIGHT - 2 * COL_GAP) / 3
 FIG_H = HEAD_H + BOTTOM + len(ROWS) * ROW_H + (len(ROWS) - 1) * ROW_GAP
 TICK_PT, LABEL_PT, HEAD_PT = 6, 7, 8
@@ -78,7 +79,7 @@ def main():
         da, db = load_fom("fig2", na, cfg), load_fom("fig2", nb, cfg)
         last = r == len(ROWS) - 1
         row_top = r * (ROW_H + ROW_GAP) + (HEAD_H if r else 0)
-        dens_top = row_top + LEGEND_H + (0 if r else HEAD_H)
+        dens_top = row_top + LEGEND_H + COUNT_H + (0 if r else HEAD_H)
         first = None
         for i, fom in enumerate(FOMS):
             va, vb = finite(da[fom]), finite(db[fom])
@@ -93,7 +94,10 @@ def main():
             ax.yaxis.set_label_coords(-0.21 / AX_W, 0.5)      # same place in every row
             ax.set_xlabel("")
             if r == 0:
-                ax.set_title(fom, fontsize=HEAD_PT, pad=2.5)
+                ax.set_title(fom, fontsize=HEAD_PT, pad=2.5 + 72 * COUNT_H)
+            ax.annotate(f"n = {len(va):,} / {len(vb):,}", (0.5, 1), xycoords="axes fraction",
+                        xytext=(0, 0.6), textcoords="offset points", fontsize=TICK_PT,
+                        color=PRIMARY, ha="center", va="bottom")
 
             strip = add_axes(fig, i, dens_top + DENS_H, STRIP_H, sharex=ax)
             draw_boxes(strip, va, vb)

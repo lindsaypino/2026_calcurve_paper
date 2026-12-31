@@ -92,7 +92,7 @@ the same content (see `run_all.py --with-raw`).
 ## Figures
 - [x] **Fig 2: render and check the fourth box-and-whisker panel (raised 2026-08-31).** Checked
       2026-12-29 on the new Figure 2, which is now one single-column image
-      (`output/FIG2_triptychs.png`, 3.25 in wide) with the box plots under each density.
+      (`output/FIG2_triptychs.png`, 3.25 in wide) with n above each density and the box plots and medians under it.
       The edit to `figures/fig02_triptychs.py` is committed (`92583dc`, on `master`):
       each triptych now has four axes, the three FOM densities plus a panel repeating
       them as box-and-whisker pairs (1.5x IQR whiskers, fliers hidden because n is in
