@@ -85,7 +85,8 @@ peptides:
 | Ultra (Timbaux) | 48,754 | 28,781 | 41% |
 | Ultra II (Desnaux) | 65,021 | 40,057 | 38% |
 
-The Fig 2B hardware comparison survives the correction. Quantifiable peptides (finite LOQ)
+These counts are from the earlier Fig 2B inputs, which were missing their lowest levels (see
+below). There, the hardware comparison survives the correction. Quantifiable peptides (finite LOQ)
 are Ultra 27,562 vs Ultra II 37,810 (+37%); finite LOD is +39%. The gate strips a similar
 fraction of fabricated detections from both instruments, so the Ultra II advantage holds and
 widens slightly against the pre-gate +33%. What was fabricated is the absolute count, not the
@@ -114,14 +115,46 @@ treats them as never measured:
 | Ultra II (Desnaux) | A–K (11) | L, M, N |
 
 Neither curve has a 0% point, and the two instruments are not fit on the same levels. All
-14 levels were acquired; the loss is in the processing. The Fig 2B counts in this note come
-from these inputs and are provisional.
+14 levels were acquired; the loss is in the processing. The Fig 2B counts above come from
+these inputs and are superseded.
 
-Both instruments are being refit on the unfiltered `diann_report.tsv` from searches of all
-14 levels together against human + yeast. That input covers every level, so the zero-fill
-applies at every level, including the blank. The points above about filled zeros still
-apply to it: the gate removes peptides seen at one or two levels, but peptides that pass
-can still have a noise estimate made of filled zeros.
+Both instruments were refit on 2026-12-28/29 on the unfiltered `diann_report.tsv` from
+searches of all 14 levels together against human + yeast. Every human precursor is now fit on
+14 levels. Number of human precursors with a finite value, and the median as fraction human. The
+rerun rows are the plotted sets, without the peptides that also occur in a yeast protein (see
+[`fom_provenance.md`](fom_provenance.md)); the earlier rows did not have this filter, which removes
+less than 1% of precursors:
+
+| set | LOD | LOQ | ULOQ |
+|---|---|---|---|
+| Ultra, earlier input | 28,781 (0.084) | 27,562 (0.133) | 5,256 (0.440) |
+| Ultra, rerun | 43,998 (0.035) | 36,434 (0.125) | 10,287 (0.333) |
+| Ultra II, earlier input | 40,057 (0.081) | 37,810 (0.131) | 11,762 (0.421) |
+| Ultra II, rerun | 57,382 (0.029) | 49,153 (0.116) | 16,401 (0.288) |
+
+Ultra II still has more precursors with a finite LOQ (+35%) and LOD (+30%). On the 48,924
+precursors found by both, Ultra II has the lower LOD in 67.7% and the lower LOQ in 74.1% of
+those with a finite value on both instruments.
+
+**Two things changed, not one.** The rerun restores the missing levels, and it also changes
+the search: from one human-only search per level, read from the filtered `pr_matrix`, to one
+human + yeast search of all levels, read from `diann_report.tsv`. The size of each effect was
+not measured separately.
+
+**The gate now removes about 2% of the finite LODs, not about 40%.** The precursors marked
+`below_min_detections` were refit with `--min_detections 0` and all other settings the same:
+
+| set | marked | finite LOD, no gate | gated | removed | finite LOQ, no gate | gated | removed |
+|---|---|---|---|---|---|---|---|
+| Ultra, rerun | 996 of 54,752 | 44,936 | 43,998 | 2.1% | 36,838 | 36,434 | 1.1% |
+| Ultra II, rerun | 1,293 of 73,167 | 58,598 | 57,382 | 2.1% | 49,877 | 49,153 | 1.5% |
+
+The search and the levels both changed, and the reason for the drop was not tested. The 41% and
+38% above apply only to the earlier inputs.
+
+The points above about filled zeros still apply: the gate removes peptides seen at one or two
+levels, but peptides that pass can still have a noise estimate made of filled zeros. The 0%
+level also still lists some human precursors; the cause was not checked.
 
 ## Reproducing
 
