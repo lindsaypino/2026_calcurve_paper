@@ -168,74 +168,29 @@ TRUE_LOQ, _ = loq_of(TRUE_CV, GRID)
 ratios = {s: np.ravel(d["cv_" + s][:, BAND] / TRUE_CV[BAND]) for s in SCHEMES}
 
 # ---------------------------------------------------------------- figure
-fig = plt.figure(figsize=(17, 9.5))
-gs = fig.add_gridspec(2, 4, height_ratios=[1, 0.95], hspace=0.48, wspace=0.30)
-
-for j, s in enumerate(SCHEMES):
-    ax = fig.add_subplot(gs[0, j])
-    cvs = d["cv_" + s]
-    for row in cvs[:30]:
-        ax.plot(GRID, row, color=COLOR[s], lw=0.9, alpha=0.35)
-    ax.plot(GRID, np.median(cvs, axis=0), color=COLOR[s], lw=3, label="bootstrap")
-    ax.plot(GRID, TRUE_CV, color=PRIMARY, lw=3, ls="--", label="true")
-    ax.axhline(CV_THRESH, color="0.45", lw=1.5, ls=":")
-    ax.set_xscale("log")
-    ax.set_ylim(0, 0.85)
-    ax.set_xlabel("quantity")
-    if j == 0:
-        ax.set_ylabel("CV of fitted response")
-        ax.legend(loc="upper right", fontsize=12, frameon=False)
-    ax.set_title(f"{'ABCD'[j]}  {NICE[s]}\nbootstrap / true = {np.median(ratios[s]):.2f}",
-                 fontsize=14)
-    ax.grid(True, alpha=0.3)
-
-ax = fig.add_subplot(gs[1, :2])
+# One panel: the calibration of the four schemes. Drawn at print size.
+plt.rcParams.update({"font.size": 8, "axes.labelsize": 8, "xtick.labelsize": 7.5, "ytick.labelsize": 7.5,
+                     "legend.fontsize": 7.5, "axes.linewidth": 0.8, "grid.linewidth": 0.6})
+fig, ax = plt.subplots(figsize=(3.5, 2.7), layout="constrained")
 bp = ax.boxplot([ratios[s] for s in SCHEMES], patch_artist=True, showfliers=False,
-                widths=0.6, medianprops=dict(color="white", lw=2))
+                widths=0.6, medianprops=dict(color="white", lw=1.5))
 for patch, s in zip(bp["boxes"], SCHEMES):
     patch.set_facecolor(COLOR[s])
     patch.set_alpha(0.85)
     patch.set_edgecolor("none")
-ax.axhline(1.0, color=PRIMARY, lw=2, ls="--")
-ax.text(4.55, 1.04, "calibrated", va="bottom", color=PRIMARY, fontsize=12)
-ax.set_xticks(range(1, 5))
-ax.set_xticklabels([NICE[s].replace("\n", " ") for s in SCHEMES], fontsize=13)
-ax.set_ylabel("bootstrap CV / true CV")
-ax.set_ylim(0.35, 1.8)
-ax.set_xlim(0.4, 5.4)
-ax.set_title("E  Only the current scheme estimates the right uncertainty", loc="left",
-             fontsize=15)
-ax.grid(True, alpha=0.3, axis="y")
+ax.axhline(1.0, color=PRIMARY, lw=1.2, ls="--")
+top = max(w.get_ydata().max() for w in bp["whiskers"])
 for i, s in enumerate(SCHEMES, start=1):
-    ax.annotate(f"{np.median(ratios[s]):.2f}", xy=(i, 1.66), ha="center", fontsize=13,
-                color=COLOR[s])
-
-ax = fig.add_subplot(gs[1, 2:])
-vals = [d["loq_" + s][np.isfinite(d["loq_" + s])] for s in SCHEMES]
-bp = ax.boxplot(vals, patch_artist=True, showfliers=False, widths=0.6,
-                medianprops=dict(color="white", lw=2))
-for patch, s in zip(bp["boxes"], SCHEMES):
-    patch.set_facecolor(COLOR[s])
-    patch.set_alpha(0.85)
-    patch.set_edgecolor("none")
-ax.axhline(TRUE_LOQ, color=PRIMARY, lw=2, ls="--")
-ax.text(4.55, TRUE_LOQ * 1.06, "true LOQ", va="bottom", color=PRIMARY, fontsize=12)
-ax.set_xticks(range(1, 5))
-ax.set_xticklabels([NICE[s].replace("\n", " ") for s in SCHEMES], fontsize=13)
-ax.set_ylabel("estimated LOQ")
-ax.set_xlim(0.4, 5.4)
-ax.set_ylim(0, 0.056)
-ax.set_title("F  ...but each scheme's spread dwarfs the gap between them", loc="left",
-             fontsize=15)
-ax.grid(True, alpha=0.3, axis="y")
-iqrs = [np.percentile(v, 75) - np.percentile(v, 25) for v in vals]
-ax.annotate(f"across replicate experiments the IQR is\n"
-            f"{min(iqrs) / TRUE_LOQ:.0%}-{max(iqrs) / TRUE_LOQ:.0%} of the true LOQ itself",
-            xy=(0.03, 0.90), xycoords="axes fraction", fontsize=12.5, color="0.3")
+    ax.text(i, top + 0.06, f"{np.median(ratios[s]):.2f}", ha="center", va="bottom")
+ax.set_xticks(range(1, 5), ["case\n(used)", "stratified", "wild", "Bayesian"])
+ax.set_ylabel("bootstrap CV / true CV")
+ax.set_xlabel("resampling scheme")
+ax.set_ylim(0, top + 0.25)
+ax.grid(False, axis="x")
 
 out = repo_path(cfg["output"], "SUPP_bootstrap_calibration")
-fig.savefig(out + ".png", dpi=300, bbox_inches="tight")
-fig.savefig(out + ".pdf", bbox_inches="tight")
+fig.savefig(out + ".png", dpi=300)
+fig.savefig(out + ".pdf")
 print("wrote", out + ".png / .pdf")
 print(f"  true LOQ {TRUE_LOQ:.5g}")
 for s in SCHEMES:

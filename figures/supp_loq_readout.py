@@ -209,123 +209,84 @@ MED_LOD = float(ex["med_lod"][0])
 a = r[r.scenario == "A_crossing"]
 b = r[r.scenario == "B_no_crossing"]
 
-# ------------------------------------------------------------------ figure
-fig = plt.figure(figsize=(17.5, 9.6))
-gs = fig.add_gridspec(2, 3, hspace=0.46, wspace=0.28, top=0.90)
-
-# --- A: where each grid actually samples the CV curve
-ax = fig.add_subplot(gs[0, :2])
-ax.plot(DENSE, ex["true_cv"], color=PRIMARY, lw=3, ls="--", label="true CV")
-lod = float(ex["ex_lod"][0])
-gu, cu, gl, cl = ex["ex_gu"], ex["ex_cu"], ex["ex_gl"], ex["ex_cl"]
-ax.plot(gl, cl, "o", ms=4.5, color=C_INT, alpha=0.7, label="read on a log grid")
-ax.plot(gu, cu, "s", ms=5.5, color=C_CUR, alpha=0.95, markeredgecolor="white",
-        markeredgewidth=0.5, label="read on a uniform grid")
-ax.axhline(CV_THRESH, color="0.45", lw=1.5, ls=":")
-ax.axvline(TRUE_LOQ, color="0.25", lw=2)
-ax.annotate("true LOQ", xy=(TRUE_LOQ * 1.1, 0.62), fontsize=12, color="0.25")
-ax.axvspan(lod, gu[1], color=C_CUR, alpha=0.13)
-ax.annotate("the uniform grid has no point", xy=(lod * 1.03, 0.135),
-            fontsize=11, color=C_CUR)
-ax.annotate("anywhere in this shaded band", xy=(lod * 1.03, 0.075),
-            fontsize=11, color=C_CUR)
-ax.set_xscale("log")
-ax.set_xlim(lod * 0.75, 1.05)
-ax.set_ylim(0, 0.75)
-ax.set_xlabel("quantity")
-ax.set_ylabel("bootstrap CV")
-ax.set_title("A  One experiment, one set of replicates, read two ways", loc="left",
-             fontsize=15)
-ax.legend(loc="upper right", fontsize=11, frameon=False)
-ax.grid(True, alpha=0.3)
-
-# --- B: dependence on the arbitrary grid density
-ax = fig.add_subplot(gs[0, 2])
-pos, labels, colors, data = [], [], [], []
-for k, (rd, fam) in enumerate([("current", "uniform"), ("current", "log"),
-                               ("interp", "uniform"), ("interp", "log")]):
-    p1 = a[(a.grid == fam + "_100") & (a.reader == rd)].set_index("exp")["loq"]
-    p4 = a[(a.grid == fam + "_400") & (a.reader == rd)].set_index("exp")["loq"]
-    j = pd.concat([p1, p4], axis=1, keys=["g1", "g4"]).dropna()
-    data.append((np.abs(j.g4 - j.g1) / j.g1 * 100).to_numpy())
-    pos.append(k + 1)
-    labels.append(f"{'2020' if rd == 'current' else rd}\n{fam}")
-    colors.append(C_CUR if rd == "current" else C_INT)
-bp = ax.boxplot(data, positions=pos, patch_artist=True, showfliers=False, widths=0.6,
-                medianprops=dict(color="white", lw=2))
-for patch, c in zip(bp["boxes"], colors):
-    patch.set_facecolor(c)
-    patch.set_alpha(0.85)
-    patch.set_edgecolor("none")
-ax.set_yscale("log")
-ax.set_xticks(pos)
-ax.set_xticklabels(labels, fontsize=11)
-ax.set_ylabel("LOQ shift, 100 vs 400 points (%)")
-ax.set_title("B  Dependence on grid density", loc="left", fontsize=15)
-ax.grid(True, alpha=0.3, axis="y")
-
-# --- C: accuracy of genuine crossings
-ax = fig.add_subplot(gs[1, 0])
+# ------------------------------------------------------------------ summary over all grids
+# Printed below for docs/loq_note.md; the figure draws only the 100-point grids.
 meds, floors = [], []
 for g in GRIDS:
     s = a[(a.grid == g) & (a.reader == "current")]
     gen = s.loc[s.outcome == "resolved", "loq"].to_numpy(float)
     meds.append(np.median(gen) / TRUE_LOQ - 1 if len(gen) else np.nan)
     floors.append(int((s.outcome == "at_grid_floor").sum()))
-xs = np.arange(len(GRIDS))
-bars = ax.bar(xs, [m * 100 for m in meds], width=0.6,
-              color=[C_INT if "log" in g else (PAL[2] if g == "measured" else C_CUR)
-                     for g in GRIDS])
-for i, (m, f) in enumerate(zip(meds, floors)):
-    ax.text(i, m * 100 + 4, f"{f} floor", ha="center", fontsize=10, color="0.35")
-ax.axhline(0, color=PRIMARY, lw=2, ls="--")
-ax.set_xticks(xs)
-ax.set_xticklabels([NICE_G[g] for g in GRIDS], fontsize=10)
-ax.set_ylabel("bias of genuine crossings (%)")
-ax.set_ylim(0, max(meds) * 100 * 1.30)
-ax.set_title("C  Even read well, the LOQ is biased high", loc="left", fontsize=15)
-ax.grid(True, alpha=0.3, axis="y")
-
-# --- D: fabrication when no crossing exists
-ax = fig.add_subplot(gs[1, 1])
-w = 0.36
-xs = np.arange(len(GRIDS))
 cur_rate = [float((np.isfinite(b[(b.grid == g) & (b.reader == "current")].loq)).mean())
             for g in GRIDS]
 int_rate = [float((np.isfinite(b[(b.grid == g) & (b.reader == "interp")].loq)).mean())
             for g in GRIDS]
-ax.bar(xs - w / 2, [v * 100 for v in cur_rate], width=w, color=C_CUR,
-       label="2020 rule")
-ax.bar(xs + w / 2, [v * 100 for v in int_rate], width=w, color=C_INT,
-       label="interpolated + explicit")
-ax.set_xticks(xs)
-ax.set_xticklabels([NICE_G[g] for g in GRIDS], fontsize=10)
-ax.set_ylabel("experiments given an LOQ (%)")
-ax.set_ylim(0, 118)
-ax.set_title("D  With no true LOQ, one rule still invents one", loc="left",
-             fontsize=15)
-ax.legend(loc="center right", fontsize=11, frameon=False)
-ax.grid(True, alpha=0.3, axis="y")
-
-# --- E: the cost of declining
-ax = fig.add_subplot(gs[1, 2])
 dec = [float((a[(a.grid == g) & (a.reader == "interp")].outcome == "no_crossing").mean())
        for g in GRIDS]
-ax.bar(np.arange(len(GRIDS)), [v * 100 for v in dec], width=0.6,
-       color=[C_INT if "log" in g else (PAL[2] if g == "measured" else C_CUR)
-              for g in GRIDS])
-ax.set_xticks(np.arange(len(GRIDS)))
-ax.set_xticklabels([NICE_G[g] for g in GRIDS], fontsize=10)
-ax.set_ylabel("declined despite a crossing (%)")
-ax.set_ylim(0, max(dec) * 100 * 1.45)
-ax.set_title("E  ...at the price of silence", loc="left", fontsize=15)
-ax.grid(True, alpha=0.3, axis="y")
-ax.annotate("log spacing lowers this too", xy=(0.5, 0.90), xycoords="axes fraction",
-            ha="center", fontsize=11, color="0.35")
+
+# ------------------------------------------------------------------ figure
+# A: bias. B: dependence on the number of grid points. C: LOQs reported when none exists.
+# Colour is the grid in all panels. Drawn at print size.
+plt.rcParams.update({"font.size": 8, "axes.labelsize": 8, "xtick.labelsize": 7.5, "ytick.labelsize": 7.5,
+                     "legend.fontsize": 7.5, "axes.linewidth": 0.8, "grid.linewidth": 0.6})
+def letter(ax, s):
+    ax.text(-0.02, 1.03, s, transform=ax.transAxes, ha="right", va="bottom", fontsize=10, fontweight="bold")
+
+
+FAMS, FCOL = ["uniform", "log"], [C_CUR, C_INT]
+FNAMES = ["uniform", "log-spaced"]
+iu, il = GRIDS.index("uniform_100"), GRIDS.index("log_100")
+fig, axes = plt.subplots(1, 3, figsize=(6.5, 2.5), layout="constrained")
+
+ax = axes[0]
+v = [meds[iu] * 100, meds[il] * 100]
+ax.bar([0, 1], v, width=0.6, color=FCOL)
+for i, q in enumerate(v):
+    ax.text(i, q + 2, f"{q:+.0f}%", ha="center", va="bottom")
+ax.set_xticks([0, 1], FNAMES)
+ax.set_ylim(0, 115)
+ax.set_xlabel("readout grid")
+ax.set_ylabel("bias of the reported LOQ (%)")
+letter(ax, "A")
+
+ax = axes[1]
+shifts = []
+for fam in FAMS:
+    p = a[a.reader == "current"].pivot(index="exp", columns="grid", values="loq")
+    p = p[[fam + "_100", fam + "_400"]].dropna()
+    shifts.append((np.abs(p[fam + "_400"] / p[fam + "_100"] - 1) * 100).to_numpy())
+bp = ax.boxplot(shifts, positions=[0, 1], patch_artist=True, showfliers=False, widths=0.6,
+                medianprops=dict(color="white", lw=1.5))
+for patch, c in zip(bp["boxes"], FCOL):
+    patch.set_facecolor(c)
+    patch.set_alpha(0.85)
+    patch.set_edgecolor("none")
+for i, q in enumerate(shifts):
+    ax.text(i, bp["whiskers"][2 * i + 1].get_ydata().max() + 1.5,
+            f"median\n{np.median(q):.1f}%", ha="center", va="bottom")
+ax.set_xticks([0, 1], FNAMES)
+ax.set_ylim(0, max(w.get_ydata().max() for w in bp["whiskers"]) * 1.25)
+ax.set_xlabel("readout grid")
+ax.set_ylabel("LOQ change from 100\nto 400 grid points (%)")
+letter(ax, "B")
+
+ax = axes[2]
+for j, (i, c, n) in enumerate(zip((iu, il), FCOL, FNAMES)):
+    for x, rate in enumerate((cur_rate[i], int_rate[i])):
+        ax.bar(x + (j - 0.5) * 0.36, rate * 100, width=0.36, color=c, label=n if x == 0 else None)
+        ax.text(x + (j - 0.5) * 0.36, rate * 100 + 2, f"{rate * 100:.0f}%", ha="center", va="bottom")
+ax.set_xticks([0, 1], ["2020 rule", "interpolated"])
+ax.set_ylim(0, 115)
+ax.set_xlabel("LOQ rule")
+ax.set_ylabel("experiments given an LOQ\nwhen none exists (%)")
+ax.legend(loc="upper right", frameon=False, bbox_to_anchor=(1, 0.9))
+letter(ax, "C")
+for ax in axes:
+    ax.grid(False, axis="x")
 
 out = repo_path(cfg["output"], "SUPP_loq_readout")
-fig.savefig(out + ".png", dpi=300, bbox_inches="tight")
-fig.savefig(out + ".pdf", bbox_inches="tight")
+fig.savefig(out + ".png", dpi=300)
+fig.savefig(out + ".pdf")
 print("wrote", out + ".png / .pdf")
 print(f"  true LOQ {TRUE_LOQ:.5g}, median LOD {MED_LOD:.5g}")
 for g, m, f, cr, ir, d in zip(GRIDS, meds, floors, cur_rate, int_rate, dec):

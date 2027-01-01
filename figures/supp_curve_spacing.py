@@ -1,18 +1,12 @@
 """Supplement - where the dilution points sit determines what LOD/LOQ you can measure.
 
-Two halves:
+Simulated (drawn): the same measurement budget (42 injections) is spent on four
+different dilution designs (A). Ground truth is known, so each design has its own
+achievable LOQ and its own estimation spread (B). Log spacing wins; a linear series
+spends most of its runs where nothing is happening.
 
-  simulated (A, B)  the same measurement budget (42 injections) is spent on four
-                    different dilution designs. Ground truth is known, so each
-                    design has its own achievable LOQ and its own estimation
-                    spread. Log spacing with replicates wins; a linear series
-                    spends most of its runs where nothing is happening.
-
-  real data (C, D)  the tool sample dataset, thinned to coarser designs, and read
-                    on different CV grids. Dropping the dense low end moves LOD and
-                    LOQ for real peptides; and reading the CV on a uniform grid --
-                    what the tool does -- skips over the region where the crossing
-                    actually is, so peptides get reported as having no crossing.
+Real data (printed, not drawn): the tool sample dataset, thinned to a coarser design,
+and read on different CV grids. docs/loq_note.md cites these counts.
 
 Runs from the pinned submodule and its committed sample data; no raw MS data
 needed. Caches to output/ (gitignored); pass --force to recompute.
@@ -205,140 +199,69 @@ else:
                         grids=grids.to_numpy(dtype=object))
 
 # ------------------------------------------------------------------ figure
-fig = plt.figure(figsize=(17.5, 14.5))
-gs = fig.add_gridspec(3, 4, hspace=0.52, wspace=0.30, top=0.945)
-
+# A: the four designs. B: the LOQ each one reaches. Drawn at print size. The real-data
+# half is not drawn; its counts are printed below because docs/loq_note.md cites them.
+plt.rcParams.update({"font.size": 8, "axes.labelsize": 8, "xtick.labelsize": 7.5, "ytick.labelsize": 7.5,
+                     "legend.fontsize": 7.5, "axes.linewidth": 0.8, "grid.linewidth": 0.6})
 BLANK_X = 4e-4      # the 0-concentration point, drawn at the left edge of a log axis
-Y_FLOOR = 1.0e3     # responses at or below zero are drawn here so they stay visible
-PANEL = "ABCD"
-
-for j, (k, (levels, reps)) in enumerate(DESIGNS.items()):
-    ax = fig.add_subplot(gs[0, j])
-    xd, yd = draw_design(levels, reps, 0)
-    pr = fit(xd, yd)
-    xs = np.geomspace(BLANK_X, 1.35, 400)
-    ax.plot(xs, np.maximum(C0, A * xs), "--", color=PRIMARY, lw=2, label="true curve")
-    ax.plot(xs, pred(pr, xs), "-", color=DCOLORS[j], lw=2.5, label="fitted curve")
-    ax.plot(np.where(xd > 0, xd, BLANK_X), np.maximum(yd, Y_FLOOR), "o", ms=6.5,
-            color=DCOLORS[j], alpha=0.75, markeredgecolor="white",
-            markeredgewidth=0.6, label="simulated runs")
-    t = sim[k][0]
-    if np.isfinite(t):
-        ax.axvline(t, color="0.35", lw=1.6, ls=":")
-    ax.set_xscale("log")
-    ax.set_yscale("log")
-    ax.set_xlim(BLANK_X * 0.6, 2.4)
-    ax.set_ylim(Y_FLOOR * 0.6, 5e6)
-    ax.set_xlabel("quantity")
-    ax.set_title(PANEL[j] + "  " + " ".join(k.splitlines()), fontsize=14)
-    ax.grid(True, alpha=0.3)
-    if j == 0:
-        ax.set_ylabel("response")
-        ax.legend(loc="upper left", fontsize=10.5, frameon=False)
-        ax.annotate("blank drawn at the left edge;", xy=(0.40, 0.12),
-                    xycoords="axes fraction", fontsize=9.5, color="0.45")
-        ax.annotate("zero responses at the axis floor", xy=(0.40, 0.04),
-                    xycoords="axes fraction", fontsize=9.5, color="0.45")
-    if j == 1:
-        ax.annotate("dotted line = achievable LOQ,", xy=(0.34, 0.12),
-                    xycoords="axes fraction", fontsize=10.5, color="0.3")
-        ax.annotate("with no runs near it", xy=(0.34, 0.04),
-                    xycoords="axes fraction", fontsize=10.5, color="0.3")
-
-ax = fig.add_subplot(gs[1, :2])
-for i, (k, (levels, reps)) in enumerate(DESIGNS.items()):
-    xs = np.where(levels > 0, levels, BLANK_X)
-    ax.plot(xs, [i] * len(levels), "o", ms=11, color=DCOLORS[i], alpha=0.9)
-    ax.text(1.45, i, f"{reps} reps", va="center", fontsize=12, color=DCOLORS[i])
-ax.set_xscale("log")
-ax.set_yticks(range(len(DESIGNS)))
-ax.set_yticklabels([" ".join(k.splitlines()) for k in DESIGNS], fontsize=12)
-ax.set_xlabel("quantity (leftmost point is the blank)")
-ax.set_xlim(2.5e-4, 3.2)
-ax.set_ylim(-0.6, len(DESIGNS) - 0.4)
-ax.invert_yaxis()
-ax.set_title("E  Four ways to spend the same 42 injections", loc="left", fontsize=15)
-ax.grid(True, alpha=0.3, axis="x")
-
-ax = fig.add_subplot(gs[1, 2:])
 keys = list(DESIGNS)
+NAMES = ["log\n14 levels x 3", "linear\n14 levels x 3", "log\n7 levels x 6",
+         "top half only\n7 levels x 6"]
+
+
+def letter(ax, s):
+    ax.text(-0.02, 1.03, s, transform=ax.transAxes, ha="right", va="bottom", fontsize=10, fontweight="bold")
+
+
+fig, (ax, bx) = plt.subplots(1, 2, figsize=(6.5, 2.7), layout="constrained")
+for i, k in enumerate(keys):
+    levels = DESIGNS[k][0]
+    ax.plot(np.where(levels > 0, levels, BLANK_X), [i] * len(levels), "o", ms=5,
+            color=DCOLORS[i], alpha=0.9)
+ax.axvline(7e-4, color="0.6", lw=0.8, ls=":")
+ax.set_xscale("log")
+ax.set_xticks([BLANK_X, 1e-3, 1e-2, 1e-1, 1], ["blank", "0.001", "0.01", "0.1", "1"])
+ax.tick_params(axis="x", which="minor", bottom=False)
+ax.set_xlim(2.3e-4, 1.6)
+ax.set_yticks(range(len(keys)), NAMES)
+ax.set_ylim(len(keys) - 0.5, -0.5)
+ax.set_xlabel("dilution level (fraction of the top level)")
+ax.grid(True, alpha=0.3, axis="x")
+letter(ax, "A")
+
 vals = [sim[k][1][np.isfinite(sim[k][1])] for k in keys]
-bp = ax.boxplot(vals, patch_artist=True, showfliers=False, widths=0.6,
-                medianprops=dict(color="white", lw=2))
+bp = bx.boxplot(vals, patch_artist=True, showfliers=False, widths=0.6,
+                medianprops=dict(color="white", lw=1.5))
 for patch, c in zip(bp["boxes"], DCOLORS):
     patch.set_facecolor(c)
     patch.set_alpha(0.85)
     patch.set_edgecolor("none")
 for i, k in enumerate(keys, start=1):
     t = sim[k][0]
-    if np.isfinite(t):
-        ax.plot([i - 0.36, i + 0.36], [t, t], color=PRIMARY, lw=2.5, ls="--", zorder=5)
-ax.plot([], [], color=PRIMARY, lw=2.5, ls="--", label="achievable LOQ for that design")
-ax.set_yscale("log")
-ax.set_xticks(range(1, len(keys) + 1))
-ax.set_xticklabels([" ".join(k.splitlines()).replace(" (the real design)", "")
-                    .replace(" (fewer levels)", "") for k in keys],
-                   fontsize=11, rotation=12, ha="right")
-ax.set_ylabel("estimated LOQ (log)")
-ax.set_title("F  The design sets both the achievable LOQ and the spread", loc="left",
-             fontsize=15)
-ax.legend(loc="upper left", fontsize=11.5, frameon=False)
-ax.grid(True, alpha=0.3, axis="y")
+    bx.plot([i - 0.38, i + 0.38], [t, t], color=PRIMARY, lw=1.5, ls="--", zorder=5,
+            label="achievable LOQ" if i == 1 else None)
+    bx.text(i, 0.00062, f"{t:.3f}", ha="center", va="bottom", color=PRIMARY, fontsize=7.5)
+bx.set_yscale("log")
+bx.set_ylim(0.0005, 0.6)
+bx.set_xticks(range(1, len(keys) + 1), [n.replace(" only", "").replace(" levels", "") for n in NAMES])
+assert min(w.get_ydata().min() for w in bp["whiskers"]) > 0.0008  # clear of the labels
+bx.set_ylabel("LOQ (fraction of the top level)")
+bx.legend(loc="upper left", frameon=False)
+bx.grid(False, axis="x")
+letter(bx, "B")
 
-ax = fig.add_subplot(gs[2, :2])
 piv = real.pivot_table(index="peptide", columns="design", values="LOQ", aggfunc="first")
 piv = piv.dropna()
-for _, r in piv.iterrows():
-    ax.plot([0, 1], [r["full"], r["thinned"]], "-o", ms=5, lw=1.2,
-            color=PAL[0] if r["thinned"] > r["full"] else PAL[1], alpha=0.8)
 worse = int((piv["thinned"] > piv["full"]).sum())
 n_full = int(np.isfinite(real.loc[real["design"] == "full", "LOQ"]).sum())
 n_thin = int(np.isfinite(real.loc[real["design"] == "thinned", "LOQ"]).sum())
-lod_full = int(np.isfinite(real.loc[real["design"] == "full", "LOD"]).sum())
-lod_thin = int(np.isfinite(real.loc[real["design"] == "thinned", "LOD"]).sum())
-ax.set_xlim(-0.3, 1.3)
-ax.set_xticks([0, 1])
-ax.set_xticklabels(["full 14-level curve", "top half only"], fontsize=12)
-ax.set_yscale("log")
-ax.set_ylabel("LOQ (log)")
-ax.set_title(f"G  Real peptides: thinning costs {n_full - n_thin} of {n_full} "
-             f"their LOQ outright", loc="left", fontsize=15)
-ax.grid(True, alpha=0.3, axis="y")
 med = np.median(piv["thinned"] / piv["full"])
-ax.annotate(f"peptides with a finite LOQ: {n_full} -> {n_thin}"
-            f"   (finite LOD: {lod_full} -> {lod_thin})",
-            xy=(0.5, 0.11), xycoords="axes fraction", ha="center", fontsize=12.5,
-            color="0.3")
-ax.annotate(f"of the {len(piv)} that survive, median {med:.1f}x higher",
-            xy=(0.5, 0.04), xycoords="axes fraction", ha="center", fontsize=12.5,
-            color="0.3")
-
-ax = fig.add_subplot(gs[2, 2:])
 order = ["uniform", "log", "measured"]
-labels = ["uniform (2020)", "log-spaced", "measured levels"]
 res = [int(((grids["grid"] == g) & (grids["outcome"] == "resolved")).sum()) for g in order]
-noc = [int(((grids["grid"] == g) & (grids["outcome"] == "no_crossing")).sum()) for g in order]
-xs = np.arange(len(order))
-ax.bar(xs, res, width=0.55, color=PAL[2], label="LOQ resolved")
-ax.bar(xs, noc, width=0.55, bottom=res, color=PAL[3], label="reported as no crossing")
-for i in range(len(order)):
-    ax.text(i, res[i] / 2, str(res[i]), ha="center", va="center", color="white",
-            fontsize=14)
-    if noc[i]:
-        ax.text(i, res[i] + noc[i] / 2, str(noc[i]), ha="center", va="center",
-                color="#5A2A44", fontsize=14)
-ax.set_xticks(xs)
-ax.set_xticklabels(labels, fontsize=12)
-ax.set_ylabel("peptides")
-ax.set_ylim(0, max(np.array(res) + np.array(noc)) * 1.32)
-ax.set_title("H  ...and where the CV is read decides how many resolve at all",
-             loc="left", fontsize=15)
-ax.legend(loc="upper right", fontsize=11.5, frameon=False)
-ax.grid(True, alpha=0.3, axis="y")
 
 out = repo_path(cfg["output"], "SUPP_curve_spacing")
-fig.savefig(out + ".png", dpi=300, bbox_inches="tight")
-fig.savefig(out + ".pdf", bbox_inches="tight")
+fig.savefig(out + ".png", dpi=300)
+fig.savefig(out + ".pdf")
 print("wrote", out + ".png / .pdf")
 for k in keys:
     v = sim[k][1][np.isfinite(sim[k][1])]
