@@ -1,4 +1,5 @@
-"""Make the human-only figures of merit that Fig 2 and Supp S1, S2 and S11 plot.
+"""Make the human-only figures of merit that Fig 2 and Supp S1 plot, and two figures that
+are not in the manuscript (min_noise_points 2 vs 0, and accumulation time).
 
 Two groups of precursors are removed, after the fit, by peptide sequence:
 
@@ -10,8 +11,8 @@ anywhere in a protein, whether or not the ends are tryptic. The FASTA is the one
 searches (`search_fasta` in config.yaml).
 
 usage: python -m src.drop_shared_sequences
-    main/*.csv         -> fig2/*.csv               (the sets in FIG2, S11 and S1_MNP2)
-    supp_mnp0/*.csv    -> supp_mnp0_human/*.csv    (S1 and S2)
+    main/*.csv         -> fig2/*.csv               (the sets in FIG2, ACC_TIME and MNP2)
+    supp_mnp0/*.csv    -> supp_mnp0_human/*.csv    (S1)
 """
 import os
 import re
@@ -23,11 +24,11 @@ from src.fom_io import finite, load_config, load_fom, repo_path
 # every input is already without yeast precursors (removed before the fit, or by split_species.py)
 FIG2 = ["bruker_scp_11min_hy", "bruker_scp_22min_hy", "bruker_ultra_hy", "bruker_ultraII_hy",
         "bruker_60spd", "bruker_60spd_pr"]
-S11 = ["bruker_ultra_50ms_noN", "bruker_ultra_75ms_noN"]
-# S1 at min_noise_points=2; its 60 SPD set is bruker_60spd, in FIG2
-S1_MNP2 = ["bruker_ultra_50ms_hy", "bruker_100spd"]
+ACC_TIME = ["bruker_ultra_50ms_noN", "bruker_ultra_75ms_noN"]
+# min_noise_points=2 sets for the LOD recovery count; the 60 SPD one is bruker_60spd, in FIG2
+MNP2 = ["bruker_ultra_50ms_hy", "bruker_100spd"]
 # (input group, output group, sets), group names as in config.yaml
-TABLES = [("main", "fig2", FIG2 + S11 + S1_MNP2),
+TABLES = [("main", "fig2", FIG2 + ACC_TIME + MNP2),
           ("mnp0", "mnp0_human", ["bruker_ultra", "bruker_60spd", "bruker_100spd"])]
 K = 7  # seed length; DIA-NN reports no shorter peptide
 

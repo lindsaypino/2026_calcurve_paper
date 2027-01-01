@@ -1,4 +1,4 @@
-"""Supp S9 - HeLa load series on the timsTOF Ultra II with ion charge control (ICC) on and off.
+"""Supp S7 - HeLa load series on the timsTOF Ultra II with ion charge control (ICC) on and off.
 
 (A) MS1 total ion current relative to the 100 ng injection at the same ICC setting.
 (B) Median MS1 accumulation time.

@@ -1,4 +1,4 @@
-"""Supplement - default min_noise_points=2 vs min_noise_points=0 LOD/LOQ for the DIA-NN
+"""Not in the manuscript (old S1) - default min_noise_points=2 vs min_noise_points=0 LOD/LOQ for the DIA-NN
 datasets, both from the current tool and for the same precursors. Without peptides shared
 with yeast and contaminants (fig2/ and supp_mnp0_human/)."""
 import os

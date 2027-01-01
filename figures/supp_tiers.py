@@ -1,7 +1,8 @@
-"""Supplement - under min_noise_points=0, split LOD/LOQ into two tiers per DIA-NN
+"""Supp S1 - under min_noise_points=0, split LOD/LOQ into two tiers per DIA-NN
 dataset: resolved noise floor (stndev_noise finite) vs detection-floored (stndev_noise
-NaN; LOD pinned to the peptide's lowest detected dilution -> the 'lumps'). Runs from
-FOM (supp_mnp0_human: no peptides shared with yeast, no contaminants)."""
+NaN). Every detection-floored LOD is the lowest nonzero dilution, so the LOD panels show that
+group as a full-height bar with its n and share of the finite LODs; the bar is not a density.
+Runs from FOM (supp_mnp0_human: no peptides shared with yeast, no contaminants)."""
 import os
 import sys
 import numpy as np
@@ -18,6 +19,7 @@ from src.fom_io import load_config, load_fom, repo_path
 set_style()
 cfg = load_config()
 DS = [("ultra", "Ultra"), ("60spd", "60 SPD"), ("100spd", "100 SPD")]
+FLOOR = -3  # log10 of the lowest nonzero dilution, 0.001
 
 
 def tiers(d, fom):
@@ -33,14 +35,21 @@ for j, (name, nice) in enumerate(DS):
     for i, fom in enumerate(["LOD", "LOQ"]):
         ax = axes[i, j]
         res, det = tiers(d, fom)
-        if det.size > 2:
+        if fom == "LOD":  # one value, so no density to draw
+            assert np.allclose(det, FLOOR)
+            ax.axvspan(FLOOR - 0.025, FLOOR + 0.025, color=DARK, linewidth=0)
+            ax.text(FLOOR + 0.09, 0.96, f"n = {det.size:,}\n({det.size / (det.size + res.size):.1%})",
+                    transform=ax.get_xaxis_transform(), ha="left", va="top", fontsize=13)
+            print(f"{nice} LOD: detection-floored {det.size:,}, resolved {res.size:,}")
+        else:
             sns.kdeplot(det, ax=ax, color=DARK, fill=True, alpha=0.3, linewidth=2,
                         label=f"detection-floored (n={det.size:,})")
         if res.size > 2:
             sns.kdeplot(res, ax=ax, color=LIGHT, fill=True, alpha=0.3, linewidth=2,
                         label=f"resolved noise floor (n={res.size:,})")
-        ax.set_xlabel(f"{fom} (log)"); ax.set_xlim(-3, 0)
+        ax.set_xlabel(f"{fom} (log)"); ax.set_xlim(-3.12, 0)
         ax.set_xticks(range(-3, 1)); ax.set_xticklabels([f"$10^{{{t}}}$" for t in range(-3, 1)])
+        ax.xaxis.label.set_visible(True); ax.tick_params(labelbottom=True)  # sharex hides them on the top row
         ax.grid(True, alpha=0.3); ax.set_title(nice)
 
 # one shared legend above the panels (generic labels — per-panel n varies), so it
@@ -54,5 +63,5 @@ fig.legend(handles=legend_handles, loc="upper center", ncol=2, frameon=False,
            bbox_to_anchor=(0.5, 1.02))
 plt.tight_layout(rect=(0, 0, 1, 0.95))
 out = repo_path(cfg["output"], "SUPP_lod_loq_tiers.png")
-plt.savefig(out, dpi=1000, bbox_inches="tight")
+plt.savefig(out, dpi=300, bbox_inches="tight")
 print("wrote", out)
