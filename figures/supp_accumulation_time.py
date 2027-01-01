@@ -1,4 +1,4 @@
-"""Supp S11 - LOD / LOQ / ULOQ on the timsTOF Ultra (100 ng) at 50 vs 75 ms accumulation time.
+"""Not in the manuscript (old S11) - LOD / LOQ / ULOQ on the timsTOF Ultra (100 ng) at 50 vs 75 ms accumulation time.
 
 Each limit is drawn for the human precursors with a finite value at both settings, so both
 conditions hold the same precursors. Both curves leave out the pure-yeast level (N): in the 75 ms

@@ -65,7 +65,7 @@ LOD.
 
 What points to overload:
 - The 2B curves were acquired at 100 ng with ICC off.
-- In a separate HeLa load series on the same Ultra II (Supp S9), going from 100 to 1000 ng raised
+- In a separate HeLa load series on the same Ultra II (Supp S7), going from 100 to 1000 ng raised
   the MS1 total ion current 1.1-fold with ICC off and 8.6-fold with ICC on. The ICC-on intensities
   appear to be scaled up for the shorter accumulation time, so they show ion supply, not ions
   counted. That is one injection per load and setting.

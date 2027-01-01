@@ -1,4 +1,5 @@
-"""Make the human-only figures of merit that Fig 2 and Supp S11 plot.
+"""Make the human-only figures of merit that Fig 2 and Supp S1 plot, and two figures that
+are not in the manuscript (min_noise_points 2 vs 0, and accumulation time).
 
 Two groups of precursors are removed, after the fit, by peptide sequence:
 
@@ -9,7 +10,9 @@ I and L count as the same residue, because MS cannot tell them apart. A sequence
 anywhere in a protein, whether or not the ends are tryptic. The FASTA is the one used for the
 searches (`search_fasta` in config.yaml).
 
-usage: python -m src.drop_shared_sequences     main/*.csv -> fig2/*.csv, for the sets in FIG2 and S11
+usage: python -m src.drop_shared_sequences
+    main/*.csv         -> fig2/*.csv               (the sets in FIG2, ACC_TIME and MNP2)
+    supp_mnp0/*.csv    -> supp_mnp0_human/*.csv    (S1)
 """
 import os
 import re
@@ -21,7 +24,12 @@ from src.fom_io import finite, load_config, load_fom, repo_path
 # every input is already without yeast precursors (removed before the fit, or by split_species.py)
 FIG2 = ["bruker_scp_11min_hy", "bruker_scp_22min_hy", "bruker_ultra_hy", "bruker_ultraII_hy",
         "bruker_60spd", "bruker_60spd_pr"]
-S11 = ["bruker_ultra_50ms_noN", "bruker_ultra_75ms_noN"]
+ACC_TIME = ["bruker_ultra_50ms_noN", "bruker_ultra_75ms_noN"]
+# min_noise_points=2 sets for the LOD recovery count; the 60 SPD one is bruker_60spd, in FIG2
+MNP2 = ["bruker_ultra_50ms_hy", "bruker_100spd"]
+# (input group, output group, sets), group names as in config.yaml
+TABLES = [("main", "fig2", FIG2 + ACC_TIME + MNP2),
+          ("mnp0", "mnp0_human", ["bruker_ultra", "bruker_60spd", "bruker_100spd"])]
 K = 7  # seed length; DIA-NN reports no shorter peptide
 
 
@@ -66,19 +74,19 @@ def main():
     human = [p for p in proteins if p[0].endswith("_HUMAN")]
     yeast = [p for p in proteins if p[0].endswith("_YEAST")]
     print(f"FASTA: {len(proteins)} proteins, {len(human)} human, {len(yeast)} yeast")
-    data = {n: load_fom("main", n, cfg) for n in FIG2 + S11}
-    seqs = {n: d.peptide.map(sequence) for n, d in data.items()}
+    data = {(src, dst, n): load_fom(src, n, cfg) for src, dst, names in TABLES for n in names}
+    seqs = {k: d.peptide.map(sequence) for k, d in data.items()}
     peptides = set().union(*seqs.values())
     in_human, in_yeast = found_in(peptides, human), found_in(peptides, yeast)
 
-    out_dir = repo_path(cfg["fom"]["fig2"])
-    os.makedirs(out_dir, exist_ok=True)
-    for n, d in data.items():
-        contaminant = ~seqs[n].isin(in_human)
-        shared = seqs[n].isin(in_yeast) & ~contaminant
+    for (src, dst, n), d in data.items():
+        out_dir = repo_path(cfg["fom"][dst])
+        os.makedirs(out_dir, exist_ok=True)
+        contaminant = ~seqs[src, dst, n].isin(in_human)
+        shared = seqs[src, dst, n].isin(in_yeast) & ~contaminant
         kept = d[~contaminant & ~shared]
         kept.to_csv(os.path.join(out_dir, f"{n}.csv"), index=False, lineterminator="\n")
-        print(f"{n}: {len(d)} rows, {contaminant.sum()} contaminant, {shared.sum()} shared, "
+        print(f"{src}/{n}: {len(d)} rows, {contaminant.sum()} contaminant, {shared.sum()} shared, "
               f"{len(kept)} kept; n_curvepoints {sorted(kept.n_curvepoints.unique().tolist())}")
         for fom in ("LOD", "LOQ", "ULOQ"):
             a, b = pd.Series(finite(d[fom])), pd.Series(finite(kept[fom]))
